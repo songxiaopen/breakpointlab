@@ -1,0 +1,16 @@
+# Python 虚拟环境（710MB，绝不能提交）
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 系统文件
+.DS_Store
+*.swp
+
+# 本地配置（可能含 Key）
+.streamlit/secrets.toml
+.env
