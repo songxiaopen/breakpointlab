@@ -1,178 +1,53 @@
-# 🎾 TENNIS LAB（BreakpointLab）— ATP 比赛数据分析与胜负预测
+# Tennis Lab · ATP 男子网球数据分析与胜负预测
 
-[在线应用](https://breakpointlab.streamlit.app) · [课堂演示与复现说明](UPGRADES.md)
+[打开在线应用](https://breakpointlab.streamlit.app/) · [阅读分析报告](报告.md) · [课堂演示与复现](UPGRADES.md) · [数据来源与许可](NOTICE.md)
 
-本项目通过 ATP 男子单打历史数据分析球员表现，支持六维能力对比、赛前预测、大满贯晋级与奖金模拟。2026 年双模融合在 2,875 场历史比赛中命中 1,938 场（67.41%）。回测页同时展示 Glicko-2 和打法聚类实验。
+同一对球员换到红土，胜率会改变多少？单场胜率更高的球员，遇到不同签表时还有多大机会夺冠？Tennis Lab 用逐场比赛数据回答这两个问题，并用历史回测检验预测结果。
 
-## 新版功能与数据口径
+**2026 年全场回测**中，逻辑回归与 CatBoost 等权融合，在 2,875 场比赛中命中 1,938 场，准确率为 **67.41%**。比单独使用 CatBoost 多命中 1 场。两年数据均参与过方案比较，结果仅代表历史表现。
 
-- Players 提供 OVR 和六项百分位、月度 Elo、按评分排序。OVR 属于全样本描述指标，不用作历史预测。显示排名根据 ESPN 2026-12-17 前 150 名榜单匹配 147 人，未匹配留空。历史模型仍取当时数据。
-- Match Lab 长期模式附独立盘分模拟。先以发球和接发球得分率修正场地平均，再计算包含平分的保发、抢七概率，逐局模拟 10,000 场。运行 `python Src/evaluate_sets.py` 可重算历史盘分验证。
-- Slam Lab 为虚拟签表，支持 16 至 128 人。固定双模融合概率，未按五盘赛制校正。Practice 挑战使用留出年度的历史预测。Model & Backtest 新增按场地、排名差和高信心误判复盘。
-- Landscape 含世界分布和 ATP 奖金洛伦兹曲线。侧栏可下载体验反馈，默认不上传。运行 `python -m streamlit run Src/app.py`，入口仍为 Src/app.py。生成式解读可由服务器提供 OPENAI_API_KEY 环境变量，或在侧栏配置用户自己的服务。未配置时使用统计解读。
-## 2026 年数据更新
+## 从一场比赛到一项赛事
 
-旧镜像的 2026 正赛保留至法网，共 1,449 场。新增 [TennisMyLife 2026 CSV](https://stats.tennismylife.org/data/2026.csv) 中 6 月 8 日至 11 月 29 日的 1,426 场，合计 2,875 场。来源说明见 [TennisMyLife](https://stats.tennismylife.org/)。按赛事首个比赛日归组，250/500 转为 A，编号对应表见 Data/tml_ids_2026.csv。四位未匹配球员使用项目内部 9000001–9000004 编号。资格赛与挑战赛源仍截至 6 月 1 日。新增正赛有 44 场缺少发球分统计，保留赛果。当前结果见网页及 Outputs/current_metrics.csv。早期说明、报告和静态 PNG 为更新前快照。
-
-## 第三阶段 · 跨级别与轮次预测
-
-Match Lab 默认使用双模融合（逻辑回归和 CatBoost 等权）。动态融合按上年误差估权，近期加权按每年 0.83 倍衰减。回测页同时保留第二阶段结果快照。首次加载会回放全部历史并训练，后续使用 Streamlit 缓存。
-
-新增 [资格赛与挑战赛历史](https://github.com/Aneeshers/tennis-sackmann-archive/tree/main/atp)，许可见 NOTICE.md。137,088 条中有 136,800 条不晚于主数据截止日。额外记录仅作历史状态输入。长期特征按赛事起始日冻结，本届统计使用同一赛事更早的淘汰赛轮次及资格赛，不使用本场技术统计。赛事日不等于实际比赛日，跨赛事重叠和数据修订仍可能影响结果。对战模拟按双方直接入围新赛事、无前轮数据处理。
-
-2025、2026 已用于方案比较，结果是探索性回测，含退赛和弃权。按完整评估场次展示命中率。执行 `python Src/ensemble.py` 可复算，执行 `python -m pytest -q` 运行测试。下方为历次版本说明。
-
-## 第二阶段更新 · 长期预测
-
-Match Lab 默认展示 2010–2026 年长期模型，原版与情景模拟可切换。Model & Backtest 顶部提供全场、信心分档、权重与 CSV。其他页面和下文原版报告仍采用 2024–2026 数据。首次运行请按 requirements.txt 安装依赖。运行 `python Src/ensemble.py` 可复算。
-
-新增 2010–2023 年 39,495 场比赛，来自 [Jeff Sackmann 数据镜像](https://github.com/Aneeshers/tennis-sackmann-archive/tree/main/atp)，许可见 NOTICE.md。按赛事起始日分组，在同批赛果写入前生成全部特征。缺失技术统计时不更新得分能力。2010–2011 预热，2012 起训练，按年滚动。模型使用综合、专项、短期 Elo，长短期发接球效率、经对手修正的得分差、积分、排名、间隔与经验。CatBoost 同时学习双方顺序并平均互补概率。融合使用上一年 Brier 误差与 L2 权重惩罚，非负权重和为 1。
-
-2026 数据截至赛事起始日 5 月 25 日，含退赛、弃权。历史结果用于比较，无法代表未来效果。按赛事起始日排序不能排除跨赛事时间重叠。下文为原版说明。
-
-> 把概率拆开看：不只是谁会赢，而是为什么模型这么判。
-
-数据分析与可视化 · 课程个人项目 · Streamlit 应用 + Jupyter 分析 · 本地运行，无需后端与数据库。
-
-- 🌐 **在线应用**：[breakpointlab.streamlit.app](https://breakpointlab.streamlit.app)
-- 💻 **代码**：[github.com/songxiaopen/breakpointlab](https://github.com/songxiaopen/breakpointlab)
-- 🖥️ **运行**：`python -m streamlit run Src/app.py` → http://localhost:8501
-- 📊 **数据**：ATP 男子比赛逐场记录，**2024–2026 年 7,469 场 / 652 名球员**（含 53 场 W/O、222 场 RET，796 场戴维斯杯/联合杯/奥运/拉沃尔杯等团体或综合赛事，以及 30 场 Next Gen Finals；公开归档，Jeff Sackmann tennis_atp 格式）
-- 🤖 **模型**：5 个赛前特征的 L2 正则逻辑回归，时点特征、无数据泄漏
-
----
-
-## 1. 这是一个什么产品
-
-不是又一个数据看板，而是一个能把「预测」拆开研究的交互式分析工具。用户的完整体验路径：
-
-```
-选择对阵（Sinner vs Alcaraz）
-  → 模型给出获胜概率（45.1% : 54.9%）
-  → 因素贡献分解，看这个概率由哪几项撑起来
-  → What-if 改场地/状态/疲劳，观察概率怎么变
-  → 球员档案 / 指标对照，理解数据背后的人
-  → 赔率看板，把概率换算成公平赔率
-  → 练习场，只用赛前数据押一场，检验自己的判断
-  → Model & Backtest，用 2025 回测 + 2026 样本外验证模型可信度
-```
-
-## 2. 功能页面
-
-| 页面 | 内容 |
+| 页面 | 可以做什么 |
 |---|---|
-| **Match Lab** ⭐ | 任意两名球员 × 三种场地 → 实时概率 + 因素贡献分解 + 场地对比 + What-if 情景 |
-| **Players** | 球员档案卡（战绩/胜率/近 10 场）、六维雷达、球员数据库（搜索 / 排序 / 卡片网格） |
-| **Compare** | 11 项指标对照表 + 年度胜率趋势 |
-| **Odds Board** | 模型概率换算成小数赔率（1÷概率），按年份 / 赛事 / 信心档位筛选 |
-| **Practice** | 随机抽历史比赛，只给赛前数据，押注 → 揭晓 → 累计命中率曲线 |
-| **Landscape** | 三年汇总表、每月场次分组柱、场地结构堆叠柱 |
-| **Model & Backtest** | 因素权重、概率校准曲线、月度命中率、指标卡、与基线对比、2026 可靠性、决赛复盘 |
+| [Players](https://breakpointlab.streamlit.app/?app=1&page=Players) | 查看球员照片、六维雷达图、Glicko-2 评分和打法。选定对手后叠加雷达图 |
+| [Match Lab](https://breakpointlab.streamlit.app/?app=1&page=Match%20Lab) | 固定两位球员，切换硬地、红土和草地，对照胜率和盘分模拟 |
+| [Slam Lab](https://breakpointlab.streamlit.app/?app=1&page=Slam%20Lab) | 生成 16 至 128 人虚拟签表，模拟 10,000 次，查看晋级树、夺冠概率与预期奖金 |
+| AI Coach | 从侧栏进入，查询当前签表、历史误判、能力差异和奖金分布 |
+| Compare 与 Landscape | 对比年度表现，查看球员地域分布、奖金集中度和洛伦兹曲线 |
+| Model & Backtest | 查看年度指标、分组误差、Glicko-2 和打法聚类实验 |
+| Practice 与 Odds Board | 挑战历史赛果，理解预测概率与理论公平赔率的关系 |
 
-## 3. 方法论
+首次访问时云端可能需要唤醒并训练模型。默认本地查询无需 API 密钥。要连续分析同一张签表，请在同一个标签页中使用侧栏切换页面。
 
-**特征（全部按比赛时点回溯计算，杜绝泄漏）**
+## 为什么首页和模型页的场次不同？
 
-| 因素 | 定义 |
-|---|---|
-| Recent Form | 近 10 场胜率，向 0.5 收缩 `(w+2.5)/(n+5)` |
-| Surface Fit | 该场地类型胜率，向 0.5 收缩 `(w+3)/(m+6)` |
-| Ranking Points | `log(积分)` 差，积分缺失按 `11000/rank^1.35` 折算 |
-| Head-to-Head | 交手胜率（+1 平滑）相对 50% 的偏移 |
-| Fatigue | 过去 14 天比赛场次差 |
+| 数据范围 | 记录数 | 用途 |
+|---|---:|---|
+| 2024-01-01 至 2026-11-29 | 8,895 场，708 名球员 | 首页、档案与近期统计 |
+| 2010 至 2026 年 | 48,390 场 | 长期模型的历史记录，已包含上述三个赛季 |
+| 2026 年 | 2,875 场 | 逐场评估，包含退赛和赛前弃权记录 |
 
-**模型与验证**
+赛事日期按赛事起始日记录。资格赛与挑战赛单独用于构建历史特征。排名快照截至 2026-12-17，年度奖金榜报告日为 2026-12-13，三种数据的覆盖日期不同。
 
-- L2 正则逻辑回归（sklearn，`C=0.5` 即 λ=2），标准化参数只在训练集上拟合
-- 时间三段：2024 Q1 预热（939 场）→ 2024.4–12 训练（2,219 场）→ 2025 回测（2,862 场）→ 2026 样本外（1,449 场）
+## 本地运行
 
-**数据口径**
-
-- 7,469 场全部进入特征与模型；**未剔除 W/O（53 场，0.7%）与 RET（222 场，3.0%）**，赛果按胜场计
-- 其中 796 场（10.7%）为 Davis Cup / United Cup / 奥运 / 拉沃尔杯等团体或综合赛事
-- 敏感性：剔除 W/O 后 7,416 场，2025/2026 Accuracy 为 64.3%/65.6%；再剔除 RET 后 7,194 场，为 65.1%/66.1%
-
-**成绩**
-
-| 指标 | 2024 训练 | 2025 回测 | 2026 样本外 |
-|---|---|---|---|
-| Accuracy | 64.1% | 64.5% | **65.5%** |
-| ROC-AUC | 0.693 | 0.703 | **0.722** |
-| Brier | 0.221 | 0.219 | **0.214** |
-
-**与基线对比**
-
-| 模型 | 2025 Acc | 2026 Acc | 2025 AUC | 2026 AUC | 2025 Brier | 2026 Brier |
-|---|---|---|---|---|---|---|
-| 全模型 | 64.5% | **65.5%** | 0.703 | **0.722** | 0.219 | **0.214** |
-| 仅排名积分 LR | 64.6% | 64.3% | 0.698 | 0.708 | 0.221 | 0.220 |
-| 押积分高者 | 64.8% | 63.6% | — | — | — | — |
-
-> 2025 年全模型略低于「押积分高者」，2026 年略高；两年合并只高 **+0.39 个百分点**
-> （95% CI [−0.74, +1.55] pp，McNemar p=0.53）——统计上不显著。AUC/Brier 略好。
-> 所以本项目的价值不在「更准」，而在**概率可解释、可交互、校准可信**。
-> 2026 年 0.4–0.6 区间略有高估（0.5–0.6 桶预测 55.1%、实际 50.4%），已在 Model 页给出按信心分档的可靠性表。
-
-## 4. 项目结构与复现
-
-```
-├── Data/raw/                              # 三个赛季原始 CSV（7,469 场）
-├── Data/processed/                        # 合并清洗后的数据 + 特征表
-├── Notebooks/01_data_exploration.ipynb    # 全部分析代码
-├── Src/app.py                             # Streamlit 应用（7 个页面）
-├── Src/core.py                            # 特征 / 模型 / 工具函数
-├── tests/test_pipeline.py                 # 回归测试（泄漏、切分、指标）
-├── Outputs/                               # 图表与指标 CSV
-├── Assets/cover/                          # 封面人像
-├── LICENSE                                # 代码许可（MIT）
-└── README.md
-```
+在 macOS 或 Linux 下使用 Python 3.11，在终端执行以下命令。
 
 ```bash
 git clone https://github.com/songxiaopen/breakpointlab.git
 cd breakpointlab
-pip install -r requirements.txt
-python -m streamlit run Src/app.py     # → http://localhost:8501
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run Src/app.py
 ```
 
-复现指标（2025 回测 / 2026 样本外）与实验记录见 `Outputs/model_metrics.csv` 与 `Notebooks/01_data_exploration.ipynb`；跑 notebook 需额外安装 `requirements-dev.txt`（含 seaborn / jupyter / pytest / ruff）。
+打开 [本地首页](http://localhost:8501/)。如需重新计算回测、运行测试或查看生成文件，请参阅[复现步骤](UPGRADES.md)。
 
-**原始数据**：公开归档 `Aneeshers/tennis-sackmann-archive`（Jeff Sackmann tennis_atp 格式），
-2024-01-01 至 2026-05-25，一次性下载的静态 CSV，**不是爬虫抓取**。
+## 仓库导航
 
-## 5. 「不做」清单
-
-- ❌ 实时比分 / 低延迟数据（数据截至 2026-05-25）
-- ❌ WTA / 挑战赛 / 资格赛独立建模
-- ❌ 深度学习模型（2,219 条训练样本下提升有限，且牺牲可解释性）
-- ❌ 用户系统 / 后端服务
-- ❌ 真实博彩赔率接入（赔率看板是模型公平赔率）
-
-## 6. 已知局限
-
-1. 2026 年数据仅覆盖至 5 月 25 日，年度统计为 YTD 口径
-2. 未剔除 W/O（53 场）与 RET（222 场），均按胜场计；赛事范围含团体/综合赛事
-3. 未使用发球 / 接发数据，这是最直接的提升点
-4. 疲劳特征以赛事起始日近似，不是逐场真实休息天数；且拟合系数为负，可能是「赢得多才打得多」的选择效应，What-if 中的场次增减只作敏感性参考
-5. 模型不含伤病、动机等场外信息——这是准确率停在 65% 左右的主要原因
-6. 练习场赔率含 5% 抽水，用于演示「长期期望为负」，不代表真实盘口
-7. 2026 决赛 29 场中含 1 场 W/O、1 场 United Cup 决赛（团体赛内的男单）
-
-## 7. 许可与数据来源
-
-- **代码**：MIT（见 `LICENSE`）
-- **数据**：Jeff Sackmann `tennis_atp` 格式，经 `Aneeshers/tennis-sackmann-archive` 获取；**CC BY-NC-SA 4.0**（署名、非商业、相同方式共享）
-- 本项目为课程作业，模型输出为概率估计，不构成任何投注建议
-
-## 8. 附录
-
-| 文件 | 内容 |
-|---|---|
-| `Data/processed/atp_matches_2024_2026_cleaned.csv` | 合并清洗后的 7,469 场 |
-| `Data/processed/features_2024_2026.csv` | 5 个赛前特征与标签 |
-| `Outputs/model_metrics.csv` | 三段指标 |
-| `Outputs/backtest_2026_finals.csv` | 2026 决赛逐场复盘 |
-
----
-
-*本项目为课程作业，模型输出为概率估计，不构成任何投注建议。*
+- [Src](Src/) 存放应用、模型和页面代码。[Data](Data/) 存放比赛记录及派生数据。
+- [当前长期模型指标](Outputs/current_metrics.csv) 和 [打法实验指标](Data/style_backtest.csv) 是报告的主要依据。[原版模型指标](Outputs/model_metrics.csv) 与 [第二阶段结果](Outputs/stage2.csv) 用于对照。
+- [探索性分析笔记本](Notebooks/01_data_exploration.ipynb) 和 Outputs 中的历史 PNG 保留了早期探索过程，部分图表的统计时间较短。
+- [tests](tests/) 包含数据、模型、球员档案、签表与奖金计算测试。代码采用 [MIT 许可](LICENSE)，数据和图片的使用条件见 [NOTICE](NOTICE.md)。
