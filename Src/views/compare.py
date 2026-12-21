@@ -28,8 +28,8 @@ def page_compare(ctx, a, b):
     rate, wa, wb = h2h_rate(h2h, a, b)
 
     rows = [
-        ("排名 Ranking", f"#{sa['rank'] or '—'}", f"#{sb['rank'] or '—'}"),
-        ("积分 Points", f"{int(sa['pts']):,}", f"{int(sb['pts']):,}"),
+        ("排名 Ranking", f"#{sa['listed'] or '—'}", f"#{sb['listed'] or '—'}"),
+        ("积分 Points", f"{sa['points_display']}", f"{sb['points_display']}"),
         ("总胜率 2024-26", fmt(a), fmt(b)),
     ]
     for y in (2024, 2025, 2026):

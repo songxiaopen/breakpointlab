@@ -28,6 +28,7 @@ FEATS = ["form", "surface", "ranking", "h2h", "fatigue"]
 SURFACES = ["Hard", "Clay", "Grass"]
 SURF_CN = {"Hard": "硬地", "Clay": "红土", "Grass": "草地"}
 FCN = {
+    "points": "发接球效率", "elo": "综合 Elo", "court_elo": "场地 Elo",
     "form": "近期状态 Recent Form",
     "surface": "场地适应 Surface Fit",
     "ranking": "排名积分 Ranking Points",
@@ -165,10 +166,12 @@ def pts_of(pts, rank):
     return 5.0
 
 
-@st.cache_data
-
-
 def load_matches():
+    return _read_matches(tuple((RAW / f"atp_matches_{year}.csv").stat().st_mtime_ns for year in (2024,2025,2026)))
+
+
+@st.cache_data
+def _read_matches(signature):
     frames = []
     for y in (2024, 2025, 2026):
         d = pd.read_csv(RAW / f"atp_matches_{y}.csv")
@@ -295,6 +298,7 @@ def build(df):
             "surf": {c: shrink(surf[pid][c][0], surf[pid][c][1], 3.0, 6.0) for c in SURFACES},
             "fat": sum(1 for d in dates[pid][-30:] if d >= max(dates[pid]) - 14),
             "matches": len(dates[pid]),
+            "last": pd.Timestamp.fromordinal(max(dates[pid])),
         }
 
     return feats, states, dict(h2h)
@@ -304,6 +308,14 @@ def train(feats):
     tr = feats[feats["split"] == "train"]
     scaler = StandardScaler().fit(tr[FEATS])
     model = LogisticRegression(C=0.5, max_iter=1000).fit(scaler.transform(tr[FEATS]), tr["y"])
+    return model, scaler
+
+
+def train_baseline(feats):
+    """仅用排名积分特征的基线模型（用于与全模型对比）。"""
+    tr = feats[feats["split"] == "train"]
+    scaler = StandardScaler().fit(tr[["ranking"]])
+    model = LogisticRegression(C=0.5, max_iter=1000).fit(scaler.transform(tr[["ranking"]]), tr["y"])
     return model, scaler
 
 
@@ -329,6 +341,7 @@ def make_features(states, h2h, a, b, court):
     }
 
 
-def prob(model, scaler, f):
-    x = pd.DataFrame([[f[k] for k in FEATS]], columns=FEATS)
+def prob(model, scaler, f, cols=None):
+    cols = cols or FEATS
+    x = pd.DataFrame([[f[k] for k in cols]], columns=cols)
     return float(model.predict_proba(scaler.transform(x))[0, 1])

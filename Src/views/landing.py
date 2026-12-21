@@ -1,18 +1,13 @@
-import math
-
-import numpy as np
+from html import escape
 import pandas as pd
-import plotly.graph_objects as go
+from core import ROOT
 import streamlit as st
-
-from core import (FEATS, SURFACES, SURF_CN, FCN, ROOT, RAW, OUT,
-                  flag, shrink, pts_of, load_matches, load_players,
-                  build, train, h2h_rate, make_features, prob)
-from ai import ai_commentary, build_prompt, call_llm
+from court_theme import lines
 
 
 def cover_images():
     import base64
+
     out = {}
     for k in ("djokovic", "federer", "nadal"):
         f = ROOT / "Assets" / "cover" / f"{k}.jpg"
@@ -27,31 +22,112 @@ def render_landing(df):
     d0, d1 = df["tourney_date"].min(), df["tourney_date"].max()
 
     imgs = cover_images()
-    if len(imgs) == 3:
-        st.markdown(f"""
-        <div class="cover-art">
-          <div class="port"><img src="data:image/jpeg;base64,{imgs['djokovic']}"></div>
-          <div class="port mid"><img src="data:image/jpeg;base64,{imgs['federer']}"></div>
-          <div class="port"><img src="data:image/jpeg;base64,{imgs['nadal']}"></div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown(f"""
-    <div class="landing" style="padding-top:0">
-      <div class="title">TENNIS<span>LAB</span></div>
-      <div class="sub">ATP MATCH INTELLIGENCE</div>
+    posters = "".join(
+        f'<div><img alt="{k}" src="data:image/jpeg;base64,{src}"></div>'
+        for k, src in imgs.items()
+    )
+    st.markdown(
+        f"""
+<div class="splash">{lines()}<div class="posters">{posters}</div>
+<div class="splash-title"><small>ATP TOUR　 /　 MATCH INTELLIGENCE</small>
+<strong>TENNIS<br><em>LAB</em><span class="ball"></span></strong>
+<p>球员档案 · 对战预测 · 赛事复盘</p></div></div>
+<div class="landing" style="padding-top:22px">
       <div class="stats">
-        <div><b>{n:,}</b><span>场比赛</span></div>
+        <div><b>{n:,}</b><span>场近期比赛</span></div>
         <div><b>{players}</b><span>名球员</span></div>
         <div><b>{d0:%Y.%m} – {d1:%Y.%m}</b><span>数据区间</span></div>
       </div>
     </div>
-    """, unsafe_allow_html=True)
+    """,
+        unsafe_allow_html=True,
+    )
 
-    _, mid, _ = st.columns([1, 1, 1])
-    if mid.button("进入 Match Lab →", use_container_width=True, type="primary"):
-        st.session_state["entered"] = True
-        st.query_params["app"] = "1"
-        st.rerun()
-    st.caption("数据来自公开的 ATP 逐场比赛记录，模型只使用比赛开赛前的信息。")
-
+    links = [
+        ("Match%20Lab", "01", "对战预测"),
+        ("Slam%20Lab", "02", "签表与奖金"),
+        ("Players", "03", "球员收藏"),
+        ("AI%20Coach", "04", "智能分析师"),
+    ]
+    shortcuts = "".join(
+        f'<a target="_self" href="?app=1&page={page}"><small>{i}　/</small> {name}　↗</a>'
+        for page, i, name in links
+    )
+    st.markdown(f'<nav class="fastlane">{shortcuts}</nav>', unsafe_allow_html=True)
+    ranks = pd.read_csv(ROOT / "Data/ranking_20261217.csv").head(10)
+    photos = (
+        pd.read_csv(ROOT / "Data/player_photos.csv").set_index("pid").photo.to_dict()
+    )
+    metrics = pd.read_csv(ROOT / "Outputs/current_metrics.csv")
+    row = metrics[(metrics["年份"] == 2026) & (metrics["模型"] == "双模融合")].iloc[0]
+    left, right = st.columns([1.12, 1])
+    with left:
+        st.subheader("男子单打 · TOP 10")
+        st.caption("ESPN 排名快照　/　2026.12.17")
+        items = []
+        for r in ranks.itertuples():
+            items.append(
+                f'<a target="_self" class="leader" href="?app=1&page=Players&player={r.pid}"><b>{r.rank:02}</b><img loading="lazy" src="{escape(photos[r.pid])}" alt=""><span>{escape(r.name)}</span><small>{r.points:,}</small></a>'
+            )
+        st.markdown(
+            '<div class="ladder">' + "".join(items) + "</div>", unsafe_allow_html=True
+        )
+    with right:
+        st.subheader("赛季速览")
+        st.markdown(
+            f'<a class="spotlight" target="_self" href="?app=1&page=Match%20Lab"><small>HEAD TO HEAD　 /　模拟对决</small><strong>{escape(ranks.name.iloc[0])}<br><i>VS</i> {escape(ranks.name.iloc[1])}</strong>比较前三种场地的胜率　↗</a>'.replace(
+                "前三种", "三种"
+            ),
+            unsafe_allow_html=True,
+        )
+        st.markdown("#### 四大满贯 · 2026 男单冠军")
+        finals = df[
+            (df.tourney_date.dt.year == 2026)
+            & (df.tourney_level == "G")
+            & (df["round"] == "F")
+        ].sort_values("tourney_date")
+        champs = []
+        for event, tone, game in zip(
+            ["澳网", "法网", "温网", "美网"],
+            ["#4ea7ee", "#ec8555", "#97ce77", "#978bea"],
+            finals.itertuples(),
+        ):
+            champs.append(
+                f'<a target="_self" class="champ" style="border-left:4px solid {tone}" href="?app=1&page=Slam%20Lab&event={game.tourney_date.month}"><b>{event}</b>　{escape(game.winner_name)}<small>模拟 ↗</small></a>'
+            )
+        st.markdown("".join(champs), unsafe_allow_html=True)
+        st.markdown(
+            f'<a class="spotlight report" target="_self" href="?app=1&page=Model%20%26%20Backtest"><small>2026　/　双模融合回测</small><strong>{row["准确率"]:.2%}</strong>命中 {row["命中"]:,} / {row["评估场次"]:,} 场　·　查看误判 ↗</a>',
+            unsafe_allow_html=True,
+        )
+    st.caption("近期状态榜 · 截至最新赛事，取近 90 天有出场且至少有十场记录的球员。")
+    last = df[~df.score.fillna("").str.contains("W/O")].sort_values(
+        ["tourney_date", "match_num"]
+    )
+    played = pd.concat(
+        [
+            last[[side + "_id", side + "_name", "tourney_date", "match_num"]]
+            .set_axis(["id", "球员", "日期", "顺序"], axis=1)
+            .assign(胜=won)
+            for side, won in [("winner", 1), ("loser", 0)]
+        ]
+    ).sort_values(["日期", "顺序"])
+    form = (
+        played.groupby("id")
+        .tail(10)
+        .groupby("id")
+        .agg(
+            球员=("球员", "last"),
+            近十场胜场=("胜", "sum"),
+            场数=("胜", "size"),
+            最近赛事=("日期", "max"),
+        )
+    )
+    form = (
+        form[(form.场数 == 10) & (form.最近赛事 >= d1 - pd.Timedelta(days=90))]
+        .sort_values(["近十场胜场", "最近赛事"], ascending=False)
+        .head(5)
+        .drop(columns="场数")
+    )
+    form["最近赛事"] = form.最近赛事.dt.date
+    st.dataframe(form, hide_index=True, width="stretch")

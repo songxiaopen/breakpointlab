@@ -40,11 +40,12 @@ def page_odds(ctx):
         "年": ordered["tourney_date"].dt.year,
     })
 
-    st.subheader("赔率看板")
-    st.caption("小数赔率 = 1 ÷ 模型概率。公平赔率，不含博彩公司抽水；这不是真实盘口数据。")
+    st.caption("小数赔率 = 1 ÷ 模型概率。公平赔率，不含博彩公司抽水；这不是真实盘口数据。"
+               "2025 为回测、2026 为样本外；2024 是训练期（样本内），不在此展示。")
 
     c1, c2, c3 = st.columns([0.8, 1.2, 1.2])
-    year = c1.selectbox("年份", sorted(tbl["年"].unique(), reverse=True))
+    years = sorted([int(y) for y in tbl["年"].unique() if int(y) >= 2025], reverse=True)
+    year = c1.selectbox("年份", years)
     tour = c2.selectbox("赛事", ["全部"] + sorted(tbl[tbl["年"] == year]["赛事"].unique()))
     conf = c3.radio("信心档位", ["全部", "0.7 以上", "0.5–0.7", "冷门"], horizontal=True)
 
@@ -65,7 +66,10 @@ def page_odds(ctx):
         hit = (view["结果"] == "✓").mean() * 100
         m1, m2, m3 = st.columns(3)
         m1.metric("场次", len(view))
-        m2.metric("模型命中率", f"{hit:.1f}%")
+        if conf == "冷门":
+            m2.metric("模型命中率", "—")
+        else:
+            m2.metric("模型命中率", f"{hit:.1f}%")
         m3.metric("平均信心", f"{hi.loc[view.index].mean():.0f}%")
 
     st.dataframe(

@@ -31,7 +31,6 @@ def page_practice(ctx):
 
     m = pool.iloc[ss["quiz_i"]]
 
-    st.subheader("练习场")
     st.caption("随机抽一场 2025–2026 的真实比赛。你只看到赛前数据——下注金额自己定，赔率是模型给的（已扣 5% 抽水）。")
 
     top = st.columns([1.1, 1, 1, 1])

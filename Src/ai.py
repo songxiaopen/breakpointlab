@@ -75,13 +75,13 @@ def ai_commentary(states, h2h, a, b, court, p, xr):
     )
     if pos:
         L.append("支撑这一判断的主要是：" + "、".join(
-            f"{FCN[k].split()[0]}（+{v:.1f} 分）" for k, v in pos[:3]) + "。")
+            f"{FCN[k].split()[0]}（+{v:.1f} 个百分点）" for k, v in pos[:3]) + "。")
     if neg:
         L.append("但反向的力量也不小：" + "、".join(
-            f"{FCN[k].split()[0]}（{v:.1f} 分）" for k, v in neg[:3])
+            f"{FCN[k].split()[0]}（{v:.1f} 个百分点）" for k, v in neg[:3])
             + "——这几项对 A 方是不利的。")
     if not pos and not neg:
-        L.append("五个因素几乎全部中性，模型的概率主要来自双方整体水平的细微差异。")
+        L.append("各项因素几乎全部中性，模型的概率主要来自双方整体水平的细微差异。")
 
     L.append(
         f"数据事实：两人 2024 年以来交手 {wa + wb} 次，{sa['name']} {wa} 胜、{sb['name']} {wb} 胜；"
