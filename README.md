@@ -1,6 +1,6 @@
 # Tennis Lab · ATP 男子网球数据分析与胜负预测
 
-[打开在线应用](https://breakpointlab.streamlit.app/) · [阅读分析报告](报告.md) · [课堂演示与复现](UPGRADES.md) · [数据来源与许可](NOTICE.md)
+[打开在线应用](https://breakpointlab.streamlit.app/) · [阅读分析报告](报告.md) · [社区调研与 5 位用户反馈](community.md) · [课堂演示与复现](UPGRADES.md) · [数据来源与许可](NOTICE.md)
 
 同一对球员换到红土，胜率会改变多少？单场胜率更高的球员，遇到不同签表时还有多大机会夺冠？Tennis Lab 用逐场比赛数据回答这两个问题，并用历史回测检验预测结果。
 
