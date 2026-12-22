@@ -1,6 +1,6 @@
 # Tennis Lab 数据来源、覆盖范围与许可
 
-[项目首页](README.md) · [分析报告](报告.md) · [复现指南](UPGRADES.md)
+[项目首页](README.md) · [分析报告](报告.md)
 
 ## 比赛数据
 
