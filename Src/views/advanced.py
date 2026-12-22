@@ -32,6 +32,15 @@ def bundle():
     )
 
 
+def confidence_table(bands):
+    # Only send aggregate columns. Arrow can serialize attrs (including NaN
+    # rank gaps from individual games) into JSON metadata read by browsers.
+    summary = pd.DataFrame(bands.to_dict(orient="list"))
+    return summary.style.format(
+        {k: "{:.2%}" for k in ["覆盖率", "平均信心", "命中率"]}, na_rep="—"
+    )
+
+
 def diagnostics():
     _, players, weights, metrics, day, total, bands = bundle()
     st.subheader("长期模型 · 逐年回测")
@@ -103,7 +112,7 @@ def diagnostics():
         "信心取双方较高的预测概率。各档按左闭右开划分，最后一档包含 100%。单档命中率只适用于该档比赛。"
     )
     st.dataframe(
-        bands.style.format({k: "{:.2%}" for k in ["覆盖率", "平均信心", "命中率"]}),
+        confidence_table(bands),
         hide_index=True,
         width="stretch",
     )
