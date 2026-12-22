@@ -3,6 +3,7 @@ from court_theme import score
 from depth import files
 from datetime import date
 import streamlit as st
+from views.charts import horizontal_bars
 import pandas as pd
 import numpy as np
 from ensemble import ROOT, LABELS, NAMES, matchup, run, sources
@@ -169,7 +170,7 @@ def panel(ctx, a, b, c):
     st.caption(
         f"将单个特征差设为零，显示 {sa} 原胜率与新胜率之差（百分点）。正值有利于该球员，各项不能直接相加。"
     )
-    st.bar_chart(effects.rename("百分点"), horizontal=True, height=230)
+    horizontal_bars(effects, signed=True)
     st.markdown("#### 更换场地")
     for col, surface in zip(st.columns(3), SURFACES):
         q = matchup(data, a, b, surface)[0, j]

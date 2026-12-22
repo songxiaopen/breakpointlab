@@ -2,6 +2,7 @@ from html import escape
 import numpy as np
 import pandas as pd
 import streamlit as st
+from views.charts import horizontal_bars
 import streamlit.components.v1 as components
 from scoreline import simulate, point_rates
 from core import ROOT
@@ -153,12 +154,7 @@ def result_panel(ctx, event, focus, order, odds, path, matrix):
             st.columns(3), ["期望奖金", "中位数", "标准差"], [mean, median, sd]
         ):
             col.metric(k, f"{v:,.0f}")
-        st.bar_chart(
-            dist.set_index("最终成绩")["概率"].mul(100).rename("概率 %"),
-            horizontal=True,
-            sort=False,
-            color="#9dda68",
-        )
+        horizontal_bars(dist.set_index("最终成绩")["概率"].mul(100))
         st.dataframe(
             dist.style.format(
                 {"概率": "{:.2%}", "奖金": "{:,.0f}", "期望贡献": "{:,.0f}"}

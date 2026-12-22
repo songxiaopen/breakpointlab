@@ -2,6 +2,7 @@ from html import escape
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from views.charts import elo_chart
 from core import ROOT, flag, load_players, h2h_rate
 
 COLORS = ("#d7fc49", "#69e7d6")
@@ -186,7 +187,7 @@ def page_players(ctx, ids, label):
             .ffill()
             .rename(columns={i: states[i]["name"] for i in people})
         )
-        st.line_chart(curve)
+        elo_chart(curve)
         st.caption(
             "展示 2024 年起的月末综合 Elo，初始 1500，K=32。按赛事起始日和轮次更新，跳过弃权，未参赛月份沿用上期。该图独立于长期预测特征。"
         )
