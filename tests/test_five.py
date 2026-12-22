@@ -36,3 +36,5 @@ def test_dashboard():
     markup = "".join(m.value for m in app.markdown)
     assert markup.count('class="leader"') == 10
     assert markup.count('class="champ"') == 4
+    assert "nieyutong0304" in markup
+    assert "多判断对 88 场" in markup and "2,822" in markup

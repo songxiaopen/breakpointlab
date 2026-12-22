@@ -1,10 +1,26 @@
 # Tennis Lab · 基于机器学习的网球赛事胜负预测与体育彩票购彩决策辅助平台
 
+**作者 · nieyutong0304**
+
 [打开在线应用](https://breakpointlab.streamlit.app/) · [阅读分析报告](报告.md) · [AI Coach 免密钥示例](报告.md#无需密钥的复现实例) · [社区调研与 5 位用户反馈](community.md) · [课堂演示与复现](UPGRADES.md) · [数据来源与许可](NOTICE.md)
 
 我做 Tennis Lab 的初衷，是在购买体育彩票前，把自己对一场网球比赛的直觉和可查的数据放在一起比较。排名更高的球员换到红土后还占优势吗？两人最近的状态和交手记录是否支持我的判断？过去遇到类似的预测概率，模型实际猜对了多少场？
 
 平台面向关注 ATP 男单赛事的成年购彩者和网球爱好者，提供赛前数据对比、胜负概率估计和历史复盘，帮助用户在购彩前形成自己的判断。
+
+## 为什么选 Tennis Lab？
+
+**如果排名更高的人换到红土后优势变小，我怎么判断这个变化值不值得重视？** Tennis Lab 把同一对球员的场地比较、预测依据和历史检验放在一起，让读者可以自己验证这个问题。
+
+| 你想做的事 | 适合的入口 |
+|---|---|
+| 追踪正在进行的比赛，查看即时比分和赛程 | [Sofascore 网球](https://www.sofascore.com/tennis) |
+| 深查球员统计、历史交手矩阵和 Elo 排名 | [Tennis Abstract](https://www.tennisabstract.com/) |
+| 用相同球员切换场地，看预测变化，再查模型过去的判断表现 | Tennis Lab 的 [Match Lab](https://breakpointlab.streamlit.app/?app=1&page=Match%20Lab) 和 [Model & Backtest](https://breakpointlab.streamlit.app/?app=1&page=Model%20%26%20Backtest) |
+
+Tennis Lab 的重点是让非专业用户也能用中文完成一次赛前判断和赛后复盘。先在 Match Lab 换场地，再看哪些指标影响预测，最后到 Practice 隐藏赛果做一次判断。模型代码、数据口径和回测结果都可以查看。平台功能按使用场景比较，下文准确率的对照对象仅为简单排名法。
+
+在 2026 年可比较的 2,822 场比赛中，双模融合比排名法多判断对 **88 场**。[查看逐年对照与计算方法](报告.md#排名能解释多少胜负)。
 
 ## 赛前如何使用
 

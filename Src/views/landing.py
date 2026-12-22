@@ -22,16 +22,14 @@ def render_landing(df):
     d0, d1 = df["tourney_date"].min(), df["tourney_date"].max()
 
     imgs = cover_images()
-    posters = "".join(
-        f'<div><img alt="{k}" src="data:image/jpeg;base64,{src}"></div>'
-        for k, src in imgs.items()
-    )
+    posters = "".join(f'<div><img alt="{k}" src="data:image/jpeg;base64,{src}"></div>' for k, src in imgs.items())
     st.markdown(
         f"""
 <div class="splash">{lines()}<div class="posters">{posters}</div>
 <div class="splash-title"><small>ATP TOUR　 /　 MATCH INTELLIGENCE</small>
 <strong>TENNIS<br><em>LAB</em><span class="ball"></span></strong>
-<p>球员档案 · 对战预测 · 赛事复盘</p></div></div>
+<p>球员档案 · 对战预测 · 赛事复盘</p>
+<div class="tl-author">作者　<b>nieyutong0304</b></div></div></div>
 <div class="landing" style="padding-top:22px">
       <div class="stats">
         <div><b>{n:,}</b><span>场近期比赛</span></div>
@@ -50,14 +48,25 @@ def render_landing(df):
         ("AI%20Coach", "04", "智能分析师"),
     ]
     shortcuts = "".join(
-        f'<a target="_self" href="?app=1&page={page}"><small>{i}　/</small> {name}　↗</a>'
-        for page, i, name in links
+        f'<a target="_self" href="?app=1&page={page}"><small>{i}　/</small> {name}　↗</a>' for page, i, name in links
     )
     st.markdown(f'<nav class="fastlane">{shortcuts}</nav>', unsafe_allow_html=True)
-    ranks = pd.read_csv(ROOT / "Data/ranking_20261217.csv").head(10)
-    photos = (
-        pd.read_csv(ROOT / "Data/player_photos.csv").set_index("pid").photo.to_dict()
+    paired = pd.read_csv(ROOT / "Outputs/rank_comparison.csv").iloc[-1]
+    st.markdown(
+        f"""
+<section class="tl-why">
+<div><small>为什么选 TENNIS LAB</small>
+<h3>模型比只看排名准多少？</h3>
+<p>选定两位球员，换个场地看胜率如何变化，再用历史赛果检验判断。</p>
+<a href="?app=1&amp;page=Model%20%26%20Backtest" target="_self">查看同场回测 ↗</a></div>
+<div class="tl-result"><small>{paired.year:.0f} 年 · 同一批 {paired.n:,.0f} 场比赛</small>
+<div>只看排名 {paired.rank_hits / paired.n:.2%}　→　双模融合 {paired.model_hits / paired.n:.2%}</div>
+<b>多判断对 {paired.net:.0f} 场</b><br><small>仅比较双方赛前排名已知且不同的比赛</small></div>
+</section>""",
+        unsafe_allow_html=True,
     )
+    ranks = pd.read_csv(ROOT / "Data/ranking_20261217.csv").head(10)
+    photos = pd.read_csv(ROOT / "Data/player_photos.csv").set_index("pid").photo.to_dict()
     metrics = pd.read_csv(ROOT / "Outputs/current_metrics.csv")
     row = metrics[(metrics["年份"] == 2026) & (metrics["模型"] == "双模融合")].iloc[0]
     left, right = st.columns([1.12, 1])
@@ -69,9 +78,7 @@ def render_landing(df):
             items.append(
                 f'<a target="_self" class="leader" href="?app=1&page=Players&player={r.pid}"><b>{r.rank:02}</b><img loading="lazy" src="{escape(photos[r.pid])}" alt=""><span>{escape(r.name)}</span><small>{r.points:,}</small></a>'
             )
-        st.markdown(
-            '<div class="ladder">' + "".join(items) + "</div>", unsafe_allow_html=True
-        )
+        st.markdown('<div class="ladder">' + "".join(items) + "</div>", unsafe_allow_html=True)
     with right:
         st.subheader("赛季速览")
         st.markdown(
@@ -81,11 +88,9 @@ def render_landing(df):
             unsafe_allow_html=True,
         )
         st.markdown("#### 四大满贯 · 2026 男单冠军")
-        finals = df[
-            (df.tourney_date.dt.year == 2026)
-            & (df.tourney_level == "G")
-            & (df["round"] == "F")
-        ].sort_values("tourney_date")
+        finals = df[(df.tourney_date.dt.year == 2026) & (df.tourney_level == "G") & (df["round"] == "F")].sort_values(
+            "tourney_date"
+        )
         champs = []
         for event, tone, game in zip(
             ["澳网", "法网", "温网", "美网"],
@@ -101,9 +106,7 @@ def render_landing(df):
             unsafe_allow_html=True,
         )
     st.caption("近期状态榜 · 截至最新赛事，取近 90 天有出场且至少有十场记录的球员。")
-    last = df[~df.score.fillna("").str.contains("W/O")].sort_values(
-        ["tourney_date", "match_num"]
-    )
+    last = df[~df.score.fillna("").str.contains("W/O")].sort_values(["tourney_date", "match_num"])
     played = pd.concat(
         [
             last[[side + "_id", side + "_name", "tourney_date", "match_num"]]

@@ -8,6 +8,12 @@
 
 接下来我会固定两位球员，只改变比赛场地，让大家看到模型如何调整预测。然后我会打开回测页，核对模型看好的一方实际赢了多少场。最后，我们可以在练习场先自己判断一场比赛，再揭晓结果。
 
+## 如果老师问“为什么不用现成的网球平台？”
+
+查即时比分可以用 Sofascore，研究交手和 Elo 可以看 Tennis Abstract。做 Tennis Lab 时，我想把三个问题放在一起回答：换场地后判断会不会变？哪些因素影响了这个结果？模型过去比我只看排名准多少？
+
+举个例子，2026 年有 2,822 场可以公平比较。只看排名猜对了 1,811 场，双模融合猜对了 1,899 场，多对了 88 场。我可以现场打开回测表，给大家看这 88 场是怎么算出来的。
+
 ## 课堂演示路线
 
 ### 1. 从球员档案提出问题
@@ -54,6 +60,7 @@
 
 | 命令 | 结果 |
 |---|---|
+| `python Src/rank_comparison.py` | 重新运行年度模型并生成 Outputs/rank_comparison.csv，供首页和报告核对 |
 | `python Src/ensemble.py` | 在终端打印年度融合权重和指标，与 [current_metrics.csv](Outputs/current_metrics.csv) 核对。脚本不会自动覆盖该表 |
 | `python Src/formlab.py` | 重建 Data 中的 glicko.csv、style_pairs.csv 和 style_backtest.csv |
 | `python Src/evaluate_sets.py` | 重算独立盘分实验，覆盖 [score_validation.csv](Data/score_validation.csv) |

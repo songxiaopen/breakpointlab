@@ -4,6 +4,7 @@ from depth import files
 from datetime import date
 import streamlit as st
 from views.charts import horizontal_bars
+from rank_comparison import compare_rankings
 import pandas as pd
 import numpy as np
 from ensemble import ROOT, LABELS, NAMES, matchup, run, sources
@@ -11,9 +12,7 @@ from core import SURF_CN, SURFACES
 from ai import AIError, call_llm
 
 
-@st.cache_resource(
-    show_spinner="正在回放正赛、挑战赛与资格赛并训练模型，首次加载约半分钟…"
-)
+@st.cache_resource(show_spinner="正在回放正赛、挑战赛与资格赛并训练模型，首次加载约半分钟…")
 def trained(signature):
     return run()
 
@@ -36,20 +35,14 @@ def confidence_table(bands):
     # Only send aggregate columns. Arrow can serialize attrs (including NaN
     # rank gaps from individual games) into JSON metadata read by browsers.
     summary = pd.DataFrame(bands.to_dict(orient="list"))
-    return summary.style.format(
-        {k: "{:.2%}" for k in ["覆盖率", "平均信心", "命中率"]}, na_rep="—"
-    )
+    return summary.style.format({k: "{:.2%}" for k in ["覆盖率", "平均信心", "命中率"]}, na_rep="—")
 
 
 def diagnostics():
     _, players, weights, metrics, day, total, bands = bundle()
     st.subheader("长期模型 · 逐年回测")
-    st.caption(
-        f"2010 至 {date.fromordinal(day)} · {total:,} 场 · 按赛事起始日分年，保留退赛及弃权。"
-    )
-    st.caption(
-        f"额外使用 {next(iter(players.values())).support:,} 条资格赛与挑战赛记录估计实力，未计入评估场次。"
-    )
+    st.caption(f"2010 至 {date.fromordinal(day)} · {total:,} 场 · 按赛事起始日分年，保留退赛及弃权。")
+    st.caption(f"额外使用 {next(iter(players.values())).support:,} 条资格赛与挑战赛记录估计实力，未计入评估场次。")
     current = metrics[metrics["模型"] == "双模融合"]
     old = pd.read_csv(ROOT / "Outputs" / "stage2.csv")
     for col, (_, r) in zip(st.columns(2), current.iterrows()):
@@ -59,17 +52,37 @@ def diagnostics():
             f"命中 {r['命中']} / {r['评估场次']} 场",
             delta_color="off",
         )
+    st.markdown("#### 如果每场都选排名更高的人？")
+    st.caption("只比较双方赛前排名已知且不同的比赛。上方全场指标还包含未进入对照的比赛。")
+    paired = compare_rankings(bands.attrs["games"])
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {
+                    "年份": str(r.year),
+                    "同场样本": r.n,
+                    "只看排名": f"{r.rank_hits / r.n:.2%}",
+                    "双模融合": f"{r.model_hits / r.n:.2%}",
+                    "差值（百分点）": f"{100 * r.net / r.n:+.2f}",
+                    "净多命中": r.net,
+                }
+                for r in paired.itertuples()
+            ]
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+    with st.expander("两种判断不一致时，谁猜对了？"):
+        for r in paired.itertuples():
+            st.write(
+                f"{r.year} 年，双方判断不同的 {r.model_only + r.rank_only} 场中，模型独自命中 {r.model_only} 场，排名法独自命中 {r.rank_only} 场。另有 {r.excluded} 场因缺排名或同排名未纳入对照。"
+            )
+        st.caption("排名法使用比赛记录中的当时排名。比较对象不包含其他平台的预测。")
     with st.expander("技术实验 · Glicko-2 与打法聚类"):
-        baseline = metrics[metrics["模型"].isin(["CatBoost", "双模融合"])].drop(
-            columns=["训练场次", "命中"]
-        )
-        compare = pd.concat(
-            [baseline, pd.read_csv(ROOT / "Data/style_backtest.csv")]
-        ).sort_values(["年份", "模型"])
+        baseline = metrics[metrics["模型"].isin(["CatBoost", "双模融合"])].drop(columns=["训练场次", "命中"])
+        compare = pd.concat([baseline, pd.read_csv(ROOT / "Data/style_backtest.csv")]).sort_values(["年份", "模型"])
         st.dataframe(
-            compare.style.format(
-                {"准确率": "{:.2%}", "AUC": "{:.4f}", "Brier": "{:.4f}"}
-            ),
+            compare.style.format({"准确率": "{:.2%}", "AUC": "{:.4f}", "Brier": "{:.4f}"}),
             hide_index=True,
             width="stretch",
         )
@@ -82,9 +95,7 @@ def diagnostics():
             pairs.pivot(index="A", columns="B", values="mean").style.format("{:.1%}"),
             width="stretch",
         )
-        st.caption(
-            "按赛前分组，双向计数，同类对阵恒为 50%。不同实力和场地构成会影响结果，不能据此认定克制。"
-        )
+        st.caption("按赛前分组，双向计数，同类对阵恒为 50%。不同实力和场地构成会影响结果，不能据此认定克制。")
     st.markdown("#### 2026 年 · 更新前后分段回测")
     st.dataframe(
         pd.DataFrame(bands.attrs["periods"]).style.format({"准确率": "{:.2%}"}),
@@ -101,16 +112,12 @@ def diagnostics():
             width="stretch",
         )
     st.dataframe(
-        metrics.style.format(
-            {"年份": "{:d}", "准确率": "{:.2%}", "AUC": "{:.4f}", "Brier": "{:.5f}"}
-        ),
+        metrics.style.format({"年份": "{:d}", "准确率": "{:.2%}", "AUC": "{:.4f}", "Brier": "{:.5f}"}),
         hide_index=True,
         width="stretch",
     )
     st.markdown("#### 双模融合在不同信心区间的表现")
-    st.caption(
-        "信心取双方较高的预测概率。各档按左闭右开划分，最后一档包含 100%。单档命中率只适用于该档比赛。"
-    )
+    st.caption("信心取双方较高的预测概率。各档按左闭右开划分，最后一档包含 100%。单档命中率只适用于该档比赛。")
     st.dataframe(
         confidence_table(bands),
         hide_index=True,
@@ -118,9 +125,7 @@ def diagnostics():
     )
     with st.expander("查看融合权重与回测方法"):
         for year, w in weights.items():
-            st.write(
-                f"{year} 年 · " + " / ".join(f"{n} {v:.2%}" for n, v in zip(NAMES, w))
-            )
+            st.write(f"{year} 年 · " + " / ".join(f"{n} {v:.2%}" for n, v in zip(NAMES, w)))
         st.write(
             "2010–2011 年初始化状态，2012 年起进入训练。逐年扩展训练集，双模融合固定平均逻辑回归和 CatBoost 概率。近期加权将历史样本权重按每年 0.83 倍衰减。动态融合用上一年留出的预测最小化 Brier 误差并轻微正则化权重。纯 Elo 分支按综合 70%、场地 30% 混合。"
         )
@@ -160,9 +165,7 @@ def panel(ctx, a, b, c):
     if ra and rb and ra != rb:
         underdog, chance = (sa, p) if ra > rb else (sb, 1 - p)
         if chance >= 0.4:
-            st.info(
-                f"爆冷观察 · 排名靠后的 {underdog} 获胜概率为 {chance:.1%}，达到 40% 提示线。"
-            )
+            st.info(f"爆冷观察 · 排名靠后的 {underdog} 获胜概率为 {chance:.1%}，达到 40% 提示线。")
     summary = show_score(ctx, a, b, c, p)
     st.markdown("#### 各模型给出的胜率")
     for offset in (0, 3):
@@ -176,9 +179,7 @@ def panel(ctx, a, b, c):
     effects = pd.Series((p - results[1:, j]) * 100, index=LABELS)
     effects = effects.loc[effects.abs().sort_values(ascending=False).index[:5]]
     st.markdown("#### 哪些差异影响预测？")
-    st.caption(
-        f"将单个特征差设为零，显示 {sa} 原胜率与新胜率之差（百分点）。正值有利于该球员，各项不能直接相加。"
-    )
+    st.caption(f"将单个特征差设为零，显示 {sa} 原胜率与新胜率之差（百分点）。正值有利于该球员，各项不能直接相加。")
     horizontal_bars(effects, signed=True)
     st.markdown("#### 更换场地")
     for col, surface in zip(st.columns(3), SURFACES):
