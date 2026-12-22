@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 from ensemble import ROOT, LABELS, NAMES, matchup, run, sources
 from core import SURF_CN, SURFACES
-from ai import call_llm
+from ai import AIError, call_llm
 
 
 @st.cache_resource(
@@ -196,5 +196,5 @@ def panel(ctx, a, b, c):
         )
         try:
             st.write(call_llm(prompt, cfg))
-        except Exception:
-            st.warning("解读请求未完成，请检查侧栏设置。")
+        except AIError as exc:
+            st.warning(str(exc))

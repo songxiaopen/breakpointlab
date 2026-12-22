@@ -104,30 +104,9 @@ def main():
     )
     feedback()
     with st.sidebar.expander("AI 设置（可选）"):
-        base = st.text_input(
-            "API Base",
-            value="https://api.openai.com/v1",
-            help="智谱填 https://open.bigmodel.cn/api/paas/v4",
-        )
-        model_name = st.text_input(
-            "模型", value="gpt-4o-mini", help="智谱可用 glm-4-flash"
-        )
-        key = st.text_input("API Key", type="password")
-        import os
+        from ai import configure_ai
 
-        st.session_state.pop("llm", None)
-        if key:
-            st.session_state["llm"] = {"base": base, "model": model_name, "key": key}
-            st.success("已启用，Match Lab 里点「用 AI 重新生成」")
-        elif os.getenv("OPENAI_API_KEY"):
-            st.session_state["llm"] = {
-                "base": "https://api.openai.com/v1",
-                "model": "gpt-4o-mini",
-                "key": os.environ["OPENAI_API_KEY"],
-            }
-            st.caption("已配置服务端解读。")
-        else:
-            st.caption("留空则使用内置离线解读。Key 只存在当前会话，不写入文件。")
+        configure_ai()
 
     if st.sidebar.button("← 返回封面", use_container_width=True):
         st.session_state["entered"] = False

@@ -3,7 +3,7 @@
 import re
 import pandas as pd
 import streamlit as st
-from ai import call_llm
+from ai import AIError, call_llm
 from core import ROOT, SURF_CN
 from skills_tennis import DIMS
 from views.slams import payout, SURFACES
@@ -209,8 +209,8 @@ def coach(ctx, ids, label):
             try:
                 with st.spinner("分析中…"):
                     extra = call_llm(prompt, cfg)
-            except Exception:
-                extra = "模型服务暂不可用，已保留本地结果。"
+            except AIError as exc:
+                extra = f"{exc} 已保留本地结果。"
         history.append((ask, answer, source, table, extra))
         del history[:-8]
     if history and st.button("清空本次对话"):

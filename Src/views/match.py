@@ -10,7 +10,7 @@ import streamlit as st
 from core import (FEATS, SURFACES, SURF_CN, FCN, ROOT, RAW, OUT,
                   flag, shrink, pts_of, load_matches, load_players,
                   build, train, h2h_rate, make_features, prob)
-from ai import ai_commentary, build_prompt, call_llm
+from ai import AIError, ai_commentary, build_prompt, call_llm
 
 
 def page_match(ctx, a, b, court, form_a, form_b, fat_a, even):
@@ -140,11 +140,11 @@ def page_match(ctx, a, b, court, form_a, form_b, fat_a, even):
                 try:
                     text = call_llm(build_prompt(states, h2h, a, b, court, p, xr), cfg)
                     st.session_state["ai_text"] = {"sig": sig, "text": text}
-                except Exception as exc:
+                except AIError as exc:
                     st.error(f"调用失败：{exc}")
 
     cached = st.session_state.get("ai_text")
-    use_llm = bool(cached and cached["sig"] == sig)
+    use_llm = bool(cfg and cached and cached["sig"] == sig)
 
     if use_llm:
         note_col.caption(f"由 {cfg['model']} 生成 · 可重新生成")
