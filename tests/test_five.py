@@ -38,3 +38,22 @@ def test_dashboard():
     assert markup.count('class="champ"') == 4
     assert "nieyutong0304" in markup
     assert "多判断对 88 场" in markup and "2,822" in markup
+
+
+def test_match_lab_modes():
+    app = AppTest.from_file(str(ROOT / "Src/app.py"), default_timeout=120)
+    app.query_params.update(app="1", page="Match Lab")
+    app.run()
+    assert not app.exception
+
+    def selector():
+        return next(r for r in app.radio if r.label == "预测方案")
+
+    assert selector().options == ["智能预测 · 多模型融合", "情景实验室 · What-if 分析"]
+    assert any(r.value == "双模融合" for r in app.radio)
+    selector().set_value("scenario").run()
+    assert not app.exception
+    assert any("Hot (80%)" in r.options for r in app.radio)
+    selector().set_value("forecast").run()
+    assert not app.exception
+    assert not any("Hot (80%)" in r.options for r in app.radio)

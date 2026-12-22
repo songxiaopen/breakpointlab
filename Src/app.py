@@ -160,13 +160,19 @@ def main():
     form_a = form_b = fat_a = None
     even = False
     if page == "Match Lab":
+        modes = {
+            "forecast": "智能预测 · 多模型融合",
+            "scenario": "情景实验室 · What-if 分析",
+        }
         mode = st.radio(
-            "预测方案", ["长期模型 · 2010–2026", "原有模型与情景模拟"], horizontal=True
+            "预测方案", list(modes), format_func=modes.get, horizontal=True
         )
-        if mode.startswith("长期"):
+        if mode == "forecast":
+            st.caption("根据历史比赛估计胜率，默认取逻辑回归和 CatBoost 两个模型的平均概率。")
             panel(ctx, a, b, court)
             return
-        with st.expander("What-if 情景模拟 · 改条件看概率怎么变", expanded=True):
+        with st.expander("调整假设条件，观察胜率变化", expanded=True):
+            st.caption("使用 2024–2026 年数据，模拟球员状态、比赛负荷或排名差异变化后的结果。")
             w1, w2 = st.columns(2)
             sname_a = states[a]["name"].split()[-1]
             sname_b = states[b]["name"].split()[-1]

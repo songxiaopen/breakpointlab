@@ -156,7 +156,7 @@ def panel(ctx, a, b, c):
             return
         if day - players[i].last > 180:
             st.warning(f"{name} 的最近赛事距数据截止已超过 180 天，预测需谨慎。")
-    choice = st.radio("长期模型", NAMES[::-1], horizontal=True)
+    choice = st.radio("预测模型", NAMES[::-1], horizontal=True)
     j = NAMES.index(choice)
     results = matchup(data, a, b, c)
     p = results[0, j]
