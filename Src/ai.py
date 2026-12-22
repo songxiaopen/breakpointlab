@@ -1,6 +1,8 @@
 """AI 解读：离线规则引擎 + 可选接入 OpenAI 兼容接口。"""
 
 import os
+from uuid import uuid4
+from ai_quota import AIError, reserve
 from urllib.parse import urlsplit
 
 import requests
@@ -11,8 +13,20 @@ DEEPSEEK = "https://api.deepseek.com"
 OPENAI = "https://api.openai.com/v1"
 
 
-class AIError(RuntimeError):
-    """Only messages safe to display to users."""
+def shared_secret():
+    try:
+        return str(st.secrets.get("DEEPSEEK_API_KEY", "")).strip()
+    except (FileNotFoundError, KeyError):
+        return ""
+
+
+def shared_limits():
+    try:
+        daily = int(st.secrets.get("AI_DAILY_LIMIT", 20))
+        per = int(st.secrets.get("AI_SESSION_LIMIT", 3))
+    except (ValueError, TypeError, OverflowError):
+        return 0, 0
+    return max(0, daily), max(0, min(per, daily))
 
 
 def configure_ai():
@@ -26,11 +40,7 @@ def configure_ai():
         model = st.text_input("模型", "gpt-4o-mini", key="openai_model")
         st.caption("请求发送至 api.openai.com")
     else:
-        base = (
-            st.text_input("API Base", placeholder="https://example.com/v1")
-            .strip()
-            .rstrip("/")
-        )
+        base = st.text_input("API Base", placeholder="https://example.com/v1").strip().rstrip("/")
         model = st.text_input("模型", key="custom_model")
     key = st.text_input(
         "API Key",
@@ -45,11 +55,11 @@ def configure_ai():
         if key:
             st.caption("使用服务端 OpenAI 配置。")
     previous = st.session_state.pop("llm", None)
-    cfg = (
-        dict(base=base, model=model.strip(), key=key)
-        if key and base and model.strip()
-        else None
-    )
+    cfg = dict(base=base, model=model.strip(), key=key) if key and base and model.strip() else None
+    if not key and provider == "DeepSeek" and model == "deepseek-flash" and shared_secret():
+        daily, per = shared_limits()
+        if daily and per:
+            cfg = dict(base=DEEPSEEK, model="deepseek-flash", shared=True)
     if cfg != previous:
         st.session_state.pop("ai_text", None)
         st.session_state.pop("connection_result", None)
@@ -57,6 +67,10 @@ def configure_ai():
         st.caption("填好服务商、模型和密钥后可测试连接。未配置时使用本地解读。")
         return
     st.session_state["llm"] = cfg
+    if cfg.get("shared"):
+        st.success("已配置共享 DeepSeek · 无需填写密钥")
+        st.caption(f"本会话每天 {per} 次，全站每天 {daily} 次，北京时间零点重置。请求间隔 15 秒，失败请求也计次。")
+        return
     if st.button("测试连接", help="发送一次简短的模型请求，可能产生少量 API 费用。"):
         with st.spinner("正在测试模型…"):
             try:
@@ -73,6 +87,12 @@ def configure_ai():
 
 
 def call_llm(prompt, cfg, *, probe=False):
+    shared = cfg.get("shared", False)
+    if shared:
+        if probe or cfg.get("base") != DEEPSEEK or cfg.get("model") != "deepseek-flash":
+            raise AIError("共享调用仅支持 DeepSeek Flash 解读。")
+        if len(prompt) > 5000:
+            raise AIError("问题和数据过长，请缩短问题。")
     base = cfg["base"].strip().rstrip("/")
     try:
         parts = urlsplit(base)
@@ -87,7 +107,7 @@ def call_llm(prompt, cfg, *, probe=False):
             raise ValueError
     except ValueError:
         raise AIError("请填写有效的 HTTPS API 地址，不要附带密钥或查询参数。") from None
-    key = cfg["key"].strip()
+    key = shared_secret() if shared else cfg["key"].strip()
     if not key or not key.isascii() or not key.isprintable() or " " in key:
         raise AIError("密钥格式错误，请检查空格、换行及全角字符。")
     url = base if base.endswith("/chat/completions") else base + "/chat/completions"
@@ -104,6 +124,10 @@ def call_llm(prompt, cfg, *, probe=False):
     if base == DEEPSEEK:
         payload["thinking"] = {"type": "disabled"}
         payload["max_tokens"] = 16 if probe else 900
+    if shared:
+        payload["max_tokens"] = 500
+        session = st.session_state.setdefault("_shared_session", uuid4().hex)
+        reserve(session, *shared_limits())
     try:
         response = requests.post(
             url,
@@ -129,9 +153,7 @@ def call_llm(prompt, cfg, *, probe=False):
         }
         hint = hints.get(
             status,
-            "模型服务异常，请稍后重试。"
-            if status >= 500
-            else "请检查服务商、模型和 API 地址。",
+            "模型服务异常，请稍后重试。" if status >= 500 else "请检查服务商、模型和 API 地址。",
         )
         raise AIError(f"HTTP {status} · {hint}")
     try:
@@ -140,9 +162,7 @@ def call_llm(prompt, cfg, *, probe=False):
             raise ValueError
         return text.strip()
     except (KeyError, IndexError, ValueError, TypeError):
-        raise AIError(
-            "接口未返回有效文本，请确认支持 Chat Completions 并检查模型配置。"
-        ) from None
+        raise AIError("接口未返回有效文本，请确认支持 Chat Completions 并检查模型配置。") from None
 
 
 def build_prompt(states, h2h, a, b, court, p, xr):
@@ -152,10 +172,7 @@ def build_prompt(states, h2h, a, b, court, p, xr):
         f"比赛：{sa['name']}（A）vs {sb['name']}（B），场地 {SURF_CN[court]}",
         f"模型给 A 的胜率：{p * 100:.1f}%，B：{(1 - p) * 100:.1f}%",
         "因素贡献（百分点，正=利好 A）："
-        + "，".join(
-            f"{FCN[k].split()[0]} {v:+.1f}"
-            for k, v in sorted(xr.items(), key=lambda kv: -abs(kv[1]))
-        ),
+        + "，".join(f"{FCN[k].split()[0]} {v:+.1f}" for k, v in sorted(xr.items(), key=lambda kv: -abs(kv[1]))),
         f"A：近10场 {sa['form'] * 100:.0f}%、{SURF_CN[court]}胜率 {sa['surf'][court] * 100:.0f}%、积分 {int(sa['pts'])}",
         f"B：近10场 {sb['form'] * 100:.0f}%、{SURF_CN[court]}胜率 {sb['surf'][court] * 100:.0f}%、积分 {int(sb['pts'])}",
         f"两人 2024 年以来交手 {wa + wb} 次，A {wa} 胜、B {wb} 胜",
@@ -189,9 +206,7 @@ def ai_commentary(states, h2h, a, b, court, p, xr):
     )
     if pos:
         L.append(
-            "支撑这一判断的主要是："
-            + "、".join(f"{FCN[k].split()[0]}（+{v:.1f} 个百分点）" for k, v in pos[:3])
-            + "。"
+            "支撑这一判断的主要是：" + "、".join(f"{FCN[k].split()[0]}（+{v:.1f} 个百分点）" for k, v in pos[:3]) + "。"
         )
     if neg:
         L.append(

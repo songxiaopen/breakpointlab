@@ -133,7 +133,7 @@ def page_match(ctx, a, b, court, form_a, form_b, fat_a, even):
 
     btn_col, note_col = st.columns([1, 3])
     if btn_col.button("用 AI 重新生成", use_container_width=True):
-        if not cfg or not cfg.get("key"):
+        if not cfg:
             st.warning("先在左侧「AI 设置」里填 API Key；不填也可以用离线版。")
         else:
             with st.spinner("AI 正在分析这场比赛…"):

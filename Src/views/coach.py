@@ -24,9 +24,7 @@ def mentioned(q, states):
         name = s["name"].lower()
         for word in [name, name.split()[-1], *ALIASES.get(pid, [])]:
             match = re.search(
-                re.escape(word)
-                if not word.isascii()
-                else r"\b" + re.escape(word) + r"\b",
+                re.escape(word) if not word.isascii() else r"\b" + re.escape(word) + r"\b",
                 q.lower(),
             )
             if match:
@@ -48,9 +46,7 @@ def facts(q, states, a, b, court, result):
     name = states[a]["name"]
     if "奖金" in q or "收入" in q or "夺冠" in q or "签表" in q:
         if "前十" in q or "前10" in q or "分布" in q or "集中" in q:
-            money = pd.read_csv(ROOT / "Data/prizes_20261214.csv")["合计"].sort_values(
-                ascending=False
-            )
+            money = pd.read_csv(ROOT / "Data/prizes_20261214.csv")["合计"].sort_values(ascending=False)
             top = 10 if "分布" not in q else 100
             return (
                 f"按全年单双打合计奖金排序，前 {top} 人占全榜 {money.iloc[:top].sum() / money.sum():.2%}。榜单不含赞助和参赛成本。",
@@ -84,12 +80,7 @@ def facts(q, states, a, b, court, result):
 
         games = pd.DataFrame(bundle()[-1].attrs["games"])
         wrong = games[games.winner != games.pred]
-        t = (
-            wrong.winner.value_counts()
-            .head(8)
-            .rename_axis("球员")
-            .reset_index(name="未被看好却赢球的场次")
-        )
+        t = wrong.winner.value_counts().head(8).rename_axis("球员").reset_index(name="未被看好却赢球的场次")
         return (
             f"双模融合在 {len(games):,} 场中命中 {len(games) - len(wrong):,} 场（{1 - len(wrong) / len(games):.2%}）。下表按逆预期获胜次数排序，出场多的球员更容易上榜，不能直接认定为系统性低估。",
             "2025–2026 逐年回测",
@@ -100,24 +91,14 @@ def facts(q, states, a, b, court, result):
         return (
             f"按平滑后的{SURF_CN[c]}胜率，{leaders[0]['name']} 在档案库中领先。对手和参赛量不同，仅作描述。",
             "2024–2026 正赛",
-            pd.DataFrame(
-                [
-                    {"球员": s["name"], "场地胜率": f"{s['surf'][c]:.1%}"}
-                    for s in leaders
-                ]
-            ),
+            pd.DataFrame([{"球员": s["name"], "场地胜率": f"{s['surf'][c]:.1%}"} for s in leaders]),
         )
-    if len(ids) == 2 and any(
-        w in q for w in ["胜率", "预测", "谁赢", "交手", "谁会赢", "对战"]
-    ):
+    if len(ids) == 2 and any(w in q for w in ["胜率", "预测", "谁赢", "交手", "谁会赢", "对战"]):
         from views.advanced import bundle
         from ensemble import matchup
 
         data = bundle()
-        rows = [
-            {"场地": v, "前者胜率": float(matchup(data, a, b, k)[0, -1])}
-            for k, v in SURF_CN.items()
-        ]
+        rows = [{"场地": v, "前者胜率": float(matchup(data, a, b, k)[0, -1])} for k, v in SURF_CN.items()]
         p = next(x["前者胜率"] for x in rows if x["场地"] == SURF_CN[c])
         return (
             f"模拟新赛事首轮，{SURF_CN[c]}上 {name} 获胜概率 {p:.1%}，{states[b]['name']} 为 {1 - p:.1%}。不含临场伤病。",
@@ -160,9 +141,14 @@ def facts(q, states, a, b, court, result):
     )
     answer = f"{name} 的 OVR 是 {data.ovr.iloc[0]}，打法聚类为{data['打法'].iloc[0]}。"
     if len(ids) > 1:
-        diffs = (
-            data.iloc[0][DIMS].astype(float) - data.iloc[1][DIMS].astype(float)
-        ) * [0.24, 0.24, 0.14, 0.10, 0.14, 0.14]
+        diffs = (data.iloc[0][DIMS].astype(float) - data.iloc[1][DIMS].astype(float)) * [
+            0.24,
+            0.24,
+            0.14,
+            0.10,
+            0.14,
+            0.14,
+        ]
         key = diffs.abs().idxmax()
         answer += f"对比 {states[b]['name']}，对综合分差贡献最大的是{key}（加权后 {diffs[key]:+.1f} 分）。"
     return answer, "球员库 · 2024–2026 能力百分位及长期打法聚类", data
@@ -170,17 +156,18 @@ def facts(q, states, a, b, court, result):
 
 def coach(ctx, ids, label):
     states = ctx["states"]
-    st.caption(
-        "选择球员后可用“前者”和“后者”提问，也可直接输入英文姓名。未配置语言模型时使用本地数据查询。"
-    )
+    st.caption("选择球员后可用“前者”和“后者”提问，也可直接输入英文姓名。未配置语言模型时使用本地数据查询。")
     x, y, z = st.columns([2, 2, 1])
     a = x.selectbox("前者", ids, format_func=label.get, key="ca")
     b = y.selectbox("后者", [i for i in ids if i != a], format_func=label.get, key="cb")
     c = z.selectbox("场地", list(SURF_CN), format_func=SURF_CN.get)
     cfg = st.session_state.get("llm")
+    shared = bool(cfg and cfg.get("shared"))
+    if shared:
+        st.caption("共享 DeepSeek 已配置，无需填 Key。开启解读时，问题和相关统计将发送至 DeepSeek，请勿输入个人信息。")
     ai = st.toggle(
         "追加 AI 解读",
-        value=False,
+        value=shared,
         disabled=not cfg,
         help="启用后只将本次问题及对应统计发往已配置的模型服务。",
     )
@@ -200,11 +187,9 @@ def coach(ctx, ids, label):
     ask = st.chat_input("问问球员能力、对战、奖金或回测…", max_chars=400) or preset
     history = st.session_state.setdefault("coach_log", [])
     if ask:
-        answer, source, table = facts(
-            ask, states, a, b, c, st.session_state.get("slam_run")
-        )
+        answer, source, table = facts(ask, states, a, b, c, st.session_state.get("slam_run"))
         extra = ""
-        if ai and cfg:
+        if ai and cfg and (not shared or source not in {"查询范围", "本次会话尚无对应签表", "Slam Lab"}):
             prompt = f"问题：{ask}。数据来源：{source}。仅依据这些项目计算的事实回答，缺失信息明确说无法判断：{answer}。{table.to_string(index=False) if table is not None else ''}"
             try:
                 with st.spinner("分析中…"):
