@@ -143,6 +143,17 @@ def diagnostics():
     st.divider()
 
 
+def surface_comparison(data, a, b, j, sa, c, p):
+    st.markdown("#### 更换场地")
+    displayed = {}
+    for col, surface in zip(st.columns(3), SURFACES):
+        q = matchup(data, a, b, surface)[0, j]
+        displayed[SURF_CN[surface]] = f"{q:.1%}"
+        col.metric(SURF_CN[surface], displayed[SURF_CN[surface]], f"{100 * (q - p):+.1f} 个百分点")
+    st.caption(f"各场地显示 {sa} 的胜率，变化量相对于当前{SURF_CN[c]}。")
+    return displayed
+
+
 def panel(ctx, a, b, c):
     data = bundle()
     _, players, weights, _, day, total, _ = data
@@ -181,11 +192,7 @@ def panel(ctx, a, b, c):
     st.markdown("#### 哪些差异影响预测？")
     st.caption(f"将单个特征差设为零，显示 {sa} 原胜率与新胜率之差（百分点）。正值有利于该球员，各项不能直接相加。")
     horizontal_bars(effects, signed=True)
-    st.markdown("#### 更换场地")
-    for col, surface in zip(st.columns(3), SURFACES):
-        q = matchup(data, a, b, surface)[0, j]
-        col.metric(SURF_CN[surface], f"{q:.1%}", f"{100 * (q - p):+.1f} 个百分点")
-    st.caption(f"各场地显示 {sa} 的胜率，变化量相对于当前{SURF_CN[c]}。")
+    surface_comparison(data, a, b, j, sa, c, p)
     st.subheader("赛前解读")
     k = effects.index[0]
     st.write(

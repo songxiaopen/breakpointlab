@@ -1,14 +1,8 @@
-import math
-
 import numpy as np
 import pandas as pd
-import plotly.graph_objects as go
 import streamlit as st
 
-from core import (FEATS, SURFACES, SURF_CN, FCN, ROOT, RAW, OUT,
-                  flag, shrink, pts_of, load_matches, load_players,
-                  build, train, h2h_rate, make_features, prob)
-from ai import ai_commentary, build_prompt, call_llm
+from core import FEATS, flag
 
 
 def page_odds(ctx):
@@ -32,30 +26,30 @@ def page_odds(ctx):
         "场地": ordered["surface"],
         "球员 A": [f"{flag(i)} {n}" for i, n in zip(ioc_a, name_a)],
         "P(A)": (pa * 100).round(1),
-        "赔率 A": (1 / pa).round(2),
+        "理论赔率 A": (1 / pa).round(2),
         "球员 B": [f"{flag(i)} {n}" for i, n in zip(ioc_b, name_b)],
         "P(B)": ((1 - pa) * 100).round(1),
-        "赔率 B": (1 / (1 - pa)).round(2),
+        "理论赔率 B": (1 / (1 - pa)).round(2),
         "结果": np.where((pa >= 0.5) == a_won, "✓", "✗"),
         "年": ordered["tourney_date"].dt.year,
     })
 
-    st.caption("小数赔率 = 1 ÷ 模型概率。公平赔率，不含博彩公司抽水；这不是真实盘口数据。"
-               "2025 为回测、2026 为样本外；2024 是训练期（样本内），不在此展示。")
+    st.caption("这里展示原版逻辑回归的历史估计。理论公平赔率 = 1 ÷ 模型胜率。没有接入真实体彩报价。"
+               "模型使用 2024 年的训练样本，以下仅展示 2025 和 2026 年比赛。")
 
     c1, c2, c3 = st.columns([0.8, 1.2, 1.2])
     years = sorted([int(y) for y in tbl["年"].unique() if int(y) >= 2025], reverse=True)
     year = c1.selectbox("年份", years)
     tour = c2.selectbox("赛事", ["全部"] + sorted(tbl[tbl["年"] == year]["赛事"].unique()))
-    conf = c3.radio("信心档位", ["全部", "0.7 以上", "0.5–0.7", "冷门"], horizontal=True)
+    conf = c3.radio("信心档位", ["全部", "至少 70%", "50% 至不足 70%", "冷门"], horizontal=True)
 
     view = tbl[tbl["年"] == year]
     if tour != "全部":
         view = view[view["赛事"] == tour]
-    hi = view[["P(A)", "P(B)"]].max(axis=1)
-    if conf == "0.7 以上":
+    hi = pd.Series(np.maximum(pa, 1 - pa) * 100, index=tbl.index).loc[view.index]
+    if conf == "至少 70%":
         view = view[hi >= 70]
-    elif conf == "0.5–0.7":
+    elif conf == "50% 至不足 70%":
         view = view[(hi >= 50) & (hi < 70)]
     elif conf == "冷门":
         view = view[view["结果"] == "✗"]
@@ -78,10 +72,12 @@ def page_odds(ctx):
         column_config={
             "P(A)": st.column_config.ProgressColumn("P(A)", min_value=0, max_value=100, format="%.1f%%"),
             "P(B)": st.column_config.ProgressColumn("P(B)", min_value=0, max_value=100, format="%.1f%%"),
-            "赔率 A": st.column_config.NumberColumn("赔率 A", format="%.2f"),
-            "赔率 B": st.column_config.NumberColumn("赔率 B", format="%.2f"),
+            "理论赔率 A": st.column_config.NumberColumn("理论赔率 A", format="%.2f"),
+            "理论赔率 B": st.column_config.NumberColumn("理论赔率 B", format="%.2f"),
         },
     )
 
-    st.caption("提示：把「赔率 A × 实际胜率」和 1 比较，就能判断模型在这个价位上是否值得下注（凯利判据的简化版）。")
-
+    st.caption(
+        "例如，60% 的模型胜率对应约 1.67 的理论赔率。两列来自同一个估计，不能当作两份独立证据。"
+        "计算时概率限制在 2% 至 98%，按未四舍五入的数值分档。✓ 表示模型选对胜者，✗ 表示选错。"
+    )

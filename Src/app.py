@@ -60,7 +60,7 @@ def main():
     df = load_matches()
 
     qp = st.query_params
-    in_app = st.session_state.get("entered") or qp.get("app") == "1" or "player" in qp
+    in_app = st.session_state.get("entered") or qp.get("app") == "1" or "player" in qp or qp.get("study") == "1"
     if not in_app:
         render_landing(df)
         return
@@ -85,6 +85,11 @@ def main():
     }
 
     ids = rankings(states)
+    if qp.get("study") == "1":
+        from views.study import study
+
+        study(ctx)
+        return
     label = {
         p: f"{flag(states[p]['ioc'])} {states[p]['name']}  (#{states[p]['listed'] or '—'})"
         for p in ids
