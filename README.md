@@ -2,7 +2,7 @@
 
 **作者 · nieyutong0304**
 
-[打开在线应用](https://breakpointlab.streamlit.app/) · [阅读分析报告](报告.md) · [AI Coach 免密钥示例](报告.md#无需密钥的复现实例) · [社区调研与 5 位用户反馈](community.md) · [数据来源与许可](NOTICE.md)
+[打开在线应用](https://breakpointlab.streamlit.app/) · [阅读分析报告](报告.md) · [AI Coach 免密钥示例](报告.md#无需密钥的复现实例) · [选题调研](community.md) · [5 位用户的试用反馈](feedback.md) · [数据来源与许可](NOTICE.md)
 
 我做 Tennis Lab 的初衷，是在购买体育彩票前，把自己对一场网球比赛的直觉和可查的数据放在一起比较。排名更高的球员换到红土后还占优势吗？两人最近的状态和交手记录是否支持我的判断？过去遇到类似的预测概率，模型实际猜对了多少场？
 
