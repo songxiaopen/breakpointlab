@@ -1,0 +1,186 @@
+year,tourney_date,tourney_id,match_num,tourney_name,round,higher_ranked,higher_rank,higher_wins,higher_n,lower_ranked,lower_rank,lower_wins,lower_n,pred,winner_name,rank_hit,model_hit
+2025,20250224,2025-8996,361,Santiago,R32,Nicolas Jarry,45,1,3,Camilo Ugo Carabelli,69,3,5,Nicolas Jarry,Camilo Ugo Carabelli,False,False
+2025,20250224,2025-8996,376,Santiago,R16,Pedro Martinez,36,2,4,Laslo Djere,103,3,4,Laslo Djere,Laslo Djere,False,True
+2025,20250224,2025-8996,381,Santiago,QF,Jaime Faria,87,2,4,Laslo Djere,103,3,4,Laslo Djere,Laslo Djere,False,True
+2025,20250331,2025-0360,360,Marrakech,R32,Hugo Gaston,84,0,3,Juan Manuel Cerundolo,128,1,4,Hugo Gaston,Hugo Gaston,True,True
+2025,20250331,2025-4462,365,Bucharest,R32,Mariano Navone,61,4,7,Laslo Djere,78,8,9,Laslo Djere,Mariano Navone,True,False
+2025,20250407,2025-0410,332,Monte Carlo Masters,R64,Alexandre Muller,39,5,8,Camilo Ugo Carabelli,63,7,11,Camilo Ugo Carabelli,Alexandre Muller,True,False
+2025,20250414,2025-0308,358,Munich,R32,Luciano Darderi,47,5,8,Christopher Oconnell,87,2,3,Luciano Darderi,Luciano Darderi,True,True
+2025,20250414,2025-0308,370,Munich,R32,Alexander Zverev,3,3,6,Alexandre Muller,40,6,10,Alexander Zverev,Alexander Zverev,True,True
+2025,20250414,2025-0308,382,Munich,QF,Alexander Zverev,3,3,6,Tallon Griekspoor,37,3,5,Alexander Zverev,Alexander Zverev,True,True
+2025,20250423,2025-1536,278,Madrid Masters,R128,Nicolas Jarry,57,1,7,Daniel Altmaier,67,3,6,Daniel Altmaier,Nicolas Jarry,True,False
+2025,20250423,2025-1536,284,Madrid Masters,R128,Damir Dzumhur,63,5,10,Mattia Bellucci,66,2,3,Damir Dzumhur,Damir Dzumhur,True,True
+2025,20250423,2025-1536,290,Madrid Masters,R128,Tallon Griekspoor,34,5,8,Vit Kopriva,95,2,3,Tallon Griekspoor,Tallon Griekspoor,True,True
+2025,20250423,2025-1536,303,Madrid Masters,R128,Pedro Martinez,48,5,10,Francisco Comesana,70,6,10,Pedro Martinez,Francisco Comesana,False,False
+2025,20250423,2025-1536,317,Madrid Masters,R64,Ugo Humbert,22,1,3,Alexandre Muller,39,6,11,Ugo Humbert,Alexandre Muller,False,False
+2025,20250423,2025-1536,319,Madrid Masters,R64,Tommy Paul,12,2,3,Joao Fonseca,65,5,6,Joao Fonseca,Tommy Paul,True,False
+2025,20250423,2025-1536,347,Madrid Masters,R32,Brandon Nakashima,32,2,5,Flavio Cobolli,36,5,7,Flavio Cobolli,Brandon Nakashima,True,False
+2025,20250423,2025-1536,354,Madrid Masters,R32,Alexander Zverev,2,8,11,Alejandro Davidovich Fokina,29,6,8,Alexander Zverev,Alexander Zverev,True,True
+2025,20250423,2025-1536,356,Madrid Masters,R16,Alex De Minaur,7,5,7,Lorenzo Musetti,11,6,7,Alex De Minaur,Lorenzo Musetti,False,False
+2025,20250423,2025-1536,368,Madrid Masters,SF,Casper Ruud,15,3,5,Francisco Cerundolo,21,12,17,Francisco Cerundolo,Casper Ruud,True,False
+2025,20250507,2025-0416,277,Rome Masters,R128,Jiri Lehecka,38,1,3,Alexandre Muller,39,7,13,Jiri Lehecka,Alexandre Muller,False,False
+2025,20250507,2025-0416,281,Rome Masters,R128,Giovanni Mpetshi Perricard,36,0,3,Jordan Thompson,41,1,3,Giovanni Mpetshi Perricard,Jordan Thompson,False,False
+2025,20250507,2025-0416,284,Rome Masters,R128,Tomas Martin Etcheverry,51,5,12,Laslo Djere,64,10,13,Laslo Djere,Laslo Djere,False,True
+2025,20250507,2025-0416,293,Rome Masters,R128,Learner Tien,70,0,3,Reilly Opelka,94,1,3,Reilly Opelka,Learner Tien,True,False
+2025,20250507,2025-0416,295,Rome Masters,R128,Fabian Marozsan,61,3,6,Joao Fonseca,65,6,8,Joao Fonseca,Fabian Marozsan,True,False
+2025,20250507,2025-0416,297,Rome Masters,R128,Pedro Martinez,49,5,11,Mattia Bellucci,68,2,4,Pedro Martinez,Pedro Martinez,True,True
+2025,20250507,2025-0416,298,Rome Masters,R128,Marcos Giron,45,2,5,Gabriel Diallo,54,5,7,Gabriel Diallo,Marcos Giron,True,False
+2025,20250507,2025-0416,316,Rome Masters,R64,Alex Michelsen,32,2,4,Laslo Djere,64,10,13,Laslo Djere,Laslo Djere,False,True
+2025,20250507,2025-0416,327,Rome Masters,R64,Andrey Rublev,17,2,5,Fabian Marozsan,61,3,6,Andrey Rublev,Fabian Marozsan,False,False
+2025,20250507,2025-0416,340,Rome Masters,R32,Arthur Fils,14,5,8,Stefanos Tsitsipas,19,5,7,Arthur Fils,Arthur Fils,True,True
+2025,20250507,2025-0416,363,Rome Masters,QF,Alexander Zverev,2,10,14,Lorenzo Musetti,9,10,12,Alexander Zverev,Lorenzo Musetti,False,False
+2025,20250518,2025-0414,358,Hamburg,R32,Alejandro Davidovich Fokina,26,7,11,Gael Monfils,42,2,3,Alejandro Davidovich Fokina,Alejandro Davidovich Fokina,True,True
+2025,20250518,2025-0322,359,Geneva,R32,Zizou Bergs,49,2,4,Marton Fucsovics,134,3,4,Zizou Bergs,Marton Fucsovics,False,False
+2025,20250518,2025-0414,361,Hamburg,R32,Tomas Martin Etcheverry,55,5,12,Francisco Comesana,64,9,14,Francisco Comesana,Tomas Martin Etcheverry,True,False
+2025,20250518,2025-0322,365,Geneva,R32,Alex Michelsen,33,2,5,Nuno Borges,41,3,7,Nuno Borges,Nuno Borges,False,True
+2025,20250518,2025-0414,366,Hamburg,R32,Andrey Rublev,17,2,6,Damir Dzumhur,69,7,13,Andrey Rublev,Andrey Rublev,True,True
+2025,20250518,2025-0414,367,Hamburg,R32,Felix Auger Aliassime,30,0,3,Daniel Altmaier,66,3,8,Felix Auger Aliassime,Felix Auger Aliassime,True,True
+2025,20250518,2025-0414,368,Hamburg,R32,Giovanni Mpetshi Perricard,32,0,4,Alexander Bublik,51,4,7,Alexander Bublik,Giovanni Mpetshi Perricard,True,False
+2025,20250518,2025-0322,369,Geneva,R32,Miomir Kecmanovic,46,1,5,Arthur Rinderknech,72,1,4,Miomir Kecmanovic,Arthur Rinderknech,False,False
+2025,20250518,2025-0322,372,Geneva,R16,Matteo Arnaldi,39,4,8,Fabian Marozsan,56,5,9,Fabian Marozsan,Matteo Arnaldi,True,False
+2025,20250518,2025-0322,375,Geneva,R16,Nuno Borges,41,3,7,Sebastian Ofner,128,2,4,Sebastian Ofner,Sebastian Ofner,False,True
+2025,20250518,2025-0414,375,Hamburg,R16,Brandon Nakashima,29,4,9,Luciano Darderi,45,9,13,Luciano Darderi,Luciano Darderi,False,True
+2025,20250518,2025-0414,380,Hamburg,QF,Jiri Lehecka,37,1,4,Tomas Martin Etcheverry,55,5,12,Jiri Lehecka,Tomas Martin Etcheverry,False,False
+2025,20250518,2025-0414,381,Hamburg,QF,Andrey Rublev,17,2,6,Luciano Darderi,45,9,13,Andrey Rublev,Andrey Rublev,True,True
+2025,20250518,2025-0322,382,Geneva,QF,Taylor Fritz,4,1,3,Hubert Hurkacz,31,3,5,Taylor Fritz,Hubert Hurkacz,False,False
+2025,20250518,2025-0414,382,Hamburg,QF,Felix Auger Aliassime,30,0,3,Alexandre Muller,40,8,14,Felix Auger Aliassime,Felix Auger Aliassime,True,True
+2025,20250518,2025-0414,385,Hamburg,F,Andrey Rublev,17,2,6,Flavio Cobolli,35,6,10,Andrey Rublev,Flavio Cobolli,False,False
+2025,20250526,2025-520,279,Roland Garros,R128,Rinky Hijikata,78,0,3,Reilly Opelka,93,1,4,Reilly Opelka,Reilly Opelka,False,True
+2025,20250526,2025-520,280,Roland Garros,R128,Jan Lennard Struff,87,0,4,Sebastian Ofner,108,5,8,Sebastian Ofner,Sebastian Ofner,False,True
+2025,20250526,2025-520,282,Roland Garros,R128,Camilo Ugo Carabelli,51,3,8,Jaume Munar,57,4,9,Jaume Munar,Jaume Munar,False,True
+2025,20250526,2025-520,285,Roland Garros,R128,Bu Yunchaokete,70,0,5,Filip Misolic,153,2,3,Filip Misolic,Filip Misolic,False,True
+2025,20250526,2025-520,286,Roland Garros,R128,Hamad Medjedovic,74,1,4,Kamil Majchrzak,96,3,5,Hamad Medjedovic,Hamad Medjedovic,True,True
+2025,20250526,2025-520,288,Roland Garros,R128,Jiri Lehecka,34,3,7,Jordan Thompson,40,2,4,Jiri Lehecka,Jiri Lehecka,True,True
+2025,20250526,2025-520,301,Roland Garros,R128,Jesper De Jong,88,3,6,Francesco Passaro,139,2,3,Jesper De Jong,Jesper De Jong,True,True
+2025,20250526,2025-520,307,Roland Garros,R128,Alex Michelsen,33,2,6,Juan Manuel Cerundolo,109,2,4,Alex Michelsen,Juan Manuel Cerundolo,False,False
+2025,20250526,2025-520,308,Roland Garros,R128,Giovanni Mpetshi Perricard,37,1,6,Zizou Bergs,50,2,5,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,True,True
+2025,20250526,2025-520,310,Roland Garros,R128,Felix Auger Aliassime,27,3,7,Matteo Arnaldi,36,6,11,Felix Auger Aliassime,Matteo Arnaldi,False,False
+2025,20250526,2025-520,311,Roland Garros,R128,Brandon Nakashima,32,4,10,Mariano Navone,97,4,9,Mariano Navone,Mariano Navone,False,True
+2025,20250526,2025-520,312,Roland Garros,R128,Denis Shapovalov,31,1,4,Pedro Martinez,48,4,9,Denis Shapovalov,Denis Shapovalov,True,True
+2025,20250526,2025-520,316,Roland Garros,R128,Sebastian Korda,23,3,7,Luciano Darderi,45,11,14,Sebastian Korda,Sebastian Korda,True,True
+2025,20250526,2025-520,317,Roland Garros,R128,Ugo Humbert,21,1,4,Christopher Oconnell,82,3,7,Ugo Humbert,Ugo Humbert,True,True
+2025,20250526,2025-520,339,Roland Garros,R64,Alexander Shevchenko,103,1,4,Ethan Quinn,106,2,5,Alexander Shevchenko,Ethan Quinn,False,False
+2025,20250526,2025-520,341,Roland Garros,R64,Reilly Opelka,93,1,4,Mariano Navone,97,4,9,Mariano Navone,Mariano Navone,False,True
+2025,20250526,2025-520,342,Roland Garros,R64,Hamad Medjedovic,74,1,4,Juan Manuel Cerundolo,109,2,4,Hamad Medjedovic,Hamad Medjedovic,True,True
+2025,20250526,2025-520,343,Roland Garros,R64,Miomir Kecmanovic,46,1,6,Quentin Halys,52,1,4,Miomir Kecmanovic,Quentin Halys,False,False
+2025,20250526,2025-520,344,Roland Garros,R64,Tallon Griekspoor,35,7,12,Gabriel Diallo,54,5,8,Tallon Griekspoor,Tallon Griekspoor,True,True
+2025,20250526,2025-520,347,Roland Garros,R64,Daniel Altmaier,66,3,9,Vit Kopriva,86,4,7,Daniel Altmaier,Daniel Altmaier,True,True
+2025,20250526,2025-520,348,Roland Garros,R64,Giovanni Mpetshi Perricard,37,1,6,Damir Dzumhur,69,4,9,Giovanni Mpetshi Perricard,Damir Dzumhur,False,False
+2025,20250526,2025-520,349,Roland Garros,R64,Denis Shapovalov,31,1,4,Filip Misolic,153,2,3,Denis Shapovalov,Filip Misolic,False,False
+2025,20250526,2025-520,352,Roland Garros,R64,Karen Khachanov,24,6,11,Sebastian Ofner,108,5,8,Karen Khachanov,Karen Khachanov,True,True
+2025,20250526,2025-520,353,Roland Garros,R64,Sebastian Korda,23,3,7,Jenson Brooksby,161,5,5,Sebastian Korda,Sebastian Korda,True,True
+2025,20250526,2025-520,389,Roland Garros,R16,Lorenzo Musetti,7,13,16,Holger Rune,10,6,7,Lorenzo Musetti,Lorenzo Musetti,True,True
+2025,20250526,2025-520,401,Roland Garros,F,Jannik Sinner,1,5,6,Carlos Alcaraz,2,15,16,Carlos Alcaraz,Carlos Alcaraz,False,True
+2025,20250714,2025-0314,364,Gstaad,R32,Arthur Rinderknech,64,2,6,Francesco Passaro,131,2,4,Arthur Rinderknech,Francesco Passaro,False,False
+2025,20250714,2025-0316,368,Bastad,R32,Damir Dzumhur,70,4,8,Sebastian Ofner,141,6,10,Sebastian Ofner,Damir Dzumhur,True,False
+2025,20250714,2025-0316,372,Bastad,R16,Vit Kopriva,83,3,6,Jesper De Jong,106,3,5,Vit Kopriva,Jesper De Jong,False,False
+2025,20250714,2025-0316,373,Bastad,R16,Nuno Borges,35,4,8,Filip Misolic,105,2,3,Filip Misolic,Filip Misolic,False,True
+2025,20250714,2025-0316,380,Bastad,QF,Camilo Ugo Carabelli,59,2,6,Filip Misolic,105,2,3,Filip Misolic,Camilo Ugo Carabelli,True,False
+2025,20250714,2025-0316,381,Bastad,QF,Sebastian Baez,37,0,4,Luciano Darderi,55,4,7,Luciano Darderi,Luciano Darderi,False,True
+2025,20250714,2025-0316,383,Bastad,SF,Camilo Ugo Carabelli,59,2,6,Jesper De Jong,106,3,5,Jesper De Jong,Jesper De Jong,False,True
+2025,20250714,2025-0316,385,Bastad,F,Luciano Darderi,55,4,7,Jesper De Jong,106,3,5,Luciano Darderi,Luciano Darderi,True,True
+2025,20250720,2025-0439,378,Umag,R16,Mariano Navone,76,5,9,Jesper De Jong,83,7,10,Mariano Navone,Jesper De Jong,False,False
+2025,20250721,2025-0319,364,Kitzbuhel,R32,Arthur Cazaux,100,3,6,Ignacio Buse,133,3,4,Ignacio Buse,Arthur Cazaux,True,False
+2025,20250721,2025-0319,366,Kitzbuhel,R32,Tomas Martin Etcheverry,58,4,9,Filip Misolic,97,4,6,Filip Misolic,Filip Misolic,False,True
+2025,20250721,2025-0319,384,Kitzbuhel,SF,Arthur Rinderknech,65,2,7,Arthur Cazaux,100,3,6,Arthur Cazaux,Arthur Cazaux,False,True
+2026,20260330,2026-4462,361,Bucharest,R32,Sebastian Baez,50,4,7,Vilius Gaubas,108,3,5,Sebastian Baez,Sebastian Baez,True,True
+2026,20260330,2026-0717,384,Houston,SF,Roman Andres Burruchaga,77,2,5,Thiago Agustin Tirante,83,2,4,Roman Andres Burruchaga,Roman Andres Burruchaga,True,True
+2026,20260405,2026-0410,362,Monte Carlo Masters,R16,Joao Fonseca,40,1,3,Matteo Berrettini,90,3,7,Matteo Berrettini,Joao Fonseca,True,False
+2026,20260413,2026-0425,356,Barcelona,R32,Corentin Moutet,31,2,4,Ignacio Buse,60,5,9,Corentin Moutet,Corentin Moutet,True,True
+2026,20260413,2026-0308,357,Munich,R32,Joao Fonseca,35,4,7,Alejandro Tabilo,45,10,14,Joao Fonseca,Joao Fonseca,True,True
+2026,20260413,2026-0425,369,Barcelona,R32,Tomas Machac,47,2,4,Sebastian Baez,57,6,11,Tomas Machac,Tomas Machac,True,True
+2026,20260413,2026-0308,373,Munich,R16,Daniel Altmaier,56,2,6,Alex Molcan,166,2,3,Alex Molcan,Alex Molcan,False,True
+2026,20260413,2026-0308,382,Munich,QF,Alexander Zverev,3,3,4,Francisco Cerundolo,19,8,10,Alexander Zverev,Alexander Zverev,True,True
+2026,20260422,2026-1536,289,Madrid Masters,R128,Marco Trungelliti,77,4,6,Daniel Merida Aguilar,102,3,4,Daniel Merida Aguilar,Daniel Merida Aguilar,False,True
+2026,20260422,2026-1536,296,Madrid Masters,R128,Adrian Mannarino,46,0,3,Ignacio Buse,58,5,10,Ignacio Buse,Ignacio Buse,False,True
+2026,20260422,2026-1536,298,Madrid Masters,R128,Dino Prizmic,87,2,5,Matteo Berrettini,92,4,9,Matteo Berrettini,Dino Prizmic,True,False
+2026,20260422,2026-1536,316,Madrid Masters,R64,Brandon Nakashima,32,2,4,Alexander Blockx,69,4,6,Brandon Nakashima,Alexander Blockx,False,False
+2026,20260422,2026-1536,321,Madrid Masters,R64,Corentin Moutet,30,3,6,Daniel Merida Aguilar,102,3,4,Corentin Moutet,Daniel Merida Aguilar,False,False
+2026,20260422,2026-1536,323,Madrid Masters,R64,Lorenzo Musetti,9,2,4,Hubert Hurkacz,63,2,3,Lorenzo Musetti,Lorenzo Musetti,True,True
+2026,20260422,2026-1536,324,Madrid Masters,R64,Tallon Griekspoor,33,0,3,Damir Dzumhur,84,3,7,Tallon Griekspoor,Tallon Griekspoor,True,True
+2026,20260422,2026-1536,331,Madrid Masters,R64,Alex De Minaur,8,3,5,Rafael Jodar,42,7,8,Rafael Jodar,Rafael Jodar,False,True
+2026,20260422,2026-1536,351,Madrid Masters,R32,Joao Fonseca,31,6,10,Rafael Jodar,42,7,8,Rafael Jodar,Rafael Jodar,False,True
+2026,20260422,2026-1536,353,Madrid Masters,R32,Cameron Norrie,23,3,5,Thiago Agustin Tirante,75,5,8,Cameron Norrie,Cameron Norrie,True,True
+2026,20260422,2026-1536,359,Madrid Masters,R16,Lorenzo Musetti,9,2,4,Jiri Lehecka,14,2,3,Lorenzo Musetti,Jiri Lehecka,False,False
+2026,20260422,2026-1536,365,Madrid Masters,QF,Jiri Lehecka,14,2,3,Arthur Fils,25,5,5,Arthur Fils,Arthur Fils,False,True
+2026,20260506,2026-0416,277,Rome Masters,R128,Hubert Hurkacz,53,3,5,Yannick Hanfmann,59,8,12,Hubert Hurkacz,Yannick Hanfmann,False,False
+2026,20260506,2026-0416,280,Rome Masters,R128,Adrian Mannarino,45,0,4,Damir Dzumhur,87,4,9,Damir Dzumhur,Damir Dzumhur,False,True
+2026,20260506,2026-0416,284,Rome Masters,R128,Fabian Marozsan,49,5,10,Vit Kopriva,55,10,15,Fabian Marozsan,Vit Kopriva,False,False
+2026,20260506,2026-0416,298,Rome Masters,R128,Denis Shapovalov,37,2,5,Mariano Navone,44,7,12,Mariano Navone,Mariano Navone,False,True
+2026,20260506,2026-0416,308,Rome Masters,R64,Tallon Griekspoor,31,1,5,Alexander Blockx,36,9,12,Alexander Blockx,Alexander Blockx,False,True
+2026,20260506,2026-0416,309,Rome Masters,R64,Luciano Darderi,20,10,16,Yannick Hanfmann,59,8,12,Luciano Darderi,Luciano Darderi,True,True
+2026,20260506,2026-0416,311,Rome Masters,R64,Alexander Bublik,11,2,5,Sebastian Baez,65,6,13,Alexander Bublik,Alexander Bublik,True,True
+2026,20260506,2026-0416,312,Rome Masters,R64,Learner Tien,21,1,3,Damir Dzumhur,87,4,9,Learner Tien,Learner Tien,True,True
+2026,20260506,2026-0416,316,Rome Masters,R64,Ugo Humbert,33,1,3,Vit Kopriva,55,10,15,Vit Kopriva,Ugo Humbert,True,False
+2026,20260506,2026-0416,325,Rome Masters,R64,Cameron Norrie,19,5,8,Thiago Agustin Tirante,69,7,11,Cameron Norrie,Thiago Agustin Tirante,False,False
+2026,20260506,2026-0416,329,Rome Masters,R64,Joao Fonseca,29,6,11,Hamad Medjedovic,67,3,5,Joao Fonseca,Hamad Medjedovic,False,False
+2026,20260506,2026-0416,330,Rome Masters,R64,Felix Auger Aliassime,5,2,4,Mariano Navone,44,7,12,Felix Auger Aliassime,Mariano Navone,False,False
+2026,20260506,2026-0416,343,Rome Masters,R32,Ugo Humbert,33,1,3,Dino Prizmic,79,4,8,Dino Prizmic,Dino Prizmic,False,True
+2026,20260506,2026-0416,344,Rome Masters,R32,Karen Khachanov,15,1,4,Botic Van De Zandschulp,54,4,6,Karen Khachanov,Karen Khachanov,True,True
+2026,20260506,2026-0416,345,Rome Masters,R32,Jiri Lehecka,13,5,7,Casper Ruud,25,5,6,Casper Ruud,Casper Ruud,False,True
+2026,20260506,2026-0416,346,Rome Masters,R32,Lorenzo Musetti,10,4,7,Francisco Cerundolo,27,12,16,Lorenzo Musetti,Lorenzo Musetti,True,True
+2026,20260506,2026-0416,350,Rome Masters,R32,Mariano Navone,44,7,12,Hamad Medjedovic,67,3,5,Mariano Navone,Hamad Medjedovic,False,False
+2026,20260506,2026-0416,356,Rome Masters,R16,Learner Tien,21,1,3,Rafael Jodar,34,11,13,Rafael Jodar,Rafael Jodar,False,True
+2026,20260506,2026-0416,357,Rome Masters,R16,Karen Khachanov,15,1,4,Dino Prizmic,79,4,8,Dino Prizmic,Karen Khachanov,True,False
+2026,20260506,2026-0416,358,Rome Masters,R16,Lorenzo Musetti,10,4,7,Casper Ruud,25,5,6,Casper Ruud,Casper Ruud,False,True
+2026,20260506,2026-0416,359,Rome Masters,R16,Daniil Medvedev,9,2,4,Thiago Agustin Tirante,69,7,11,Daniil Medvedev,Daniil Medvedev,True,True
+2026,20260506,2026-0416,363,Rome Masters,QF,Luciano Darderi,20,10,16,Rafael Jodar,34,11,13,Rafael Jodar,Luciano Darderi,True,False
+2026,20260506,2026-0416,364,Rome Masters,QF,Karen Khachanov,15,1,4,Casper Ruud,25,5,6,Casper Ruud,Casper Ruud,False,True
+2026,20260506,2026-0416,367,Rome Masters,SF,Luciano Darderi,20,10,16,Casper Ruud,25,5,6,Casper Ruud,Casper Ruud,False,True
+2026,20260517,2026-0414,359,Hamburg,R32,Alex De Minaur,9,3,7,Francisco Cerundolo,27,9,14,Francisco Cerundolo,Alex De Minaur,True,False
+2026,20260517,2026-0322,361,Geneva,R32,Arthur Rinderknech,24,3,5,Thiago Agustin Tirante,58,10,15,Thiago Agustin Tirante,Arthur Rinderknech,True,False
+2026,20260517,2026-0322,363,Geneva,R32,Alex Michelsen,41,2,6,Sebastian Baez,62,5,12,Sebastian Baez,Alex Michelsen,True,False
+2026,20260517,2026-0414,370,Hamburg,R32,Felix Auger Aliassime,5,2,5,Vit Kopriva,63,9,14,Felix Auger Aliassime,Felix Auger Aliassime,True,True
+2026,20260517,2026-0414,372,Hamburg,R16,Tomas Martin Etcheverry,25,11,16,Tommy Paul,26,5,7,Tommy Paul,Tommy Paul,False,True
+2026,20260517,2026-0414,373,Hamburg,R16,Alex De Minaur,9,3,7,Alejandro Davidovich Fokina,23,2,4,Alex De Minaur,Alex De Minaur,True,True
+2026,20260517,2026-0322,376,Geneva,R16,Cameron Norrie,22,5,9,Mariano Navone,42,8,13,Mariano Navone,Mariano Navone,False,True
+2026,20260517,2026-0322,379,Geneva,QF,Alexander Bublik,10,3,7,Arthur Rinderknech,24,3,5,Alexander Bublik,Alexander Bublik,True,True
+2026,20260517,2026-0414,380,Hamburg,QF,Alex De Minaur,9,3,7,Luciano Darderi,16,11,17,Luciano Darderi,Alex De Minaur,True,False
+2026,20260517,2026-0322,381,Geneva,QF,Jaume Munar,39,1,4,Mariano Navone,42,8,13,Mariano Navone,Mariano Navone,False,True
+2026,20260517,2026-0414,381,Hamburg,QF,Ugo Humbert,34,2,5,Ignacio Buse,57,6,12,Ignacio Buse,Ignacio Buse,False,True
+2026,20260517,2026-0322,383,Geneva,SF,Alexander Bublik,10,3,7,Learner Tien,20,3,6,Alexander Bublik,Learner Tien,False,False
+2026,20260517,2026-0414,383,Hamburg,SF,Alex De Minaur,9,3,7,Tommy Paul,26,5,7,Tommy Paul,Tommy Paul,False,True
+2026,20260517,2026-0322,385,Geneva,F,Learner Tien,20,3,6,Mariano Navone,42,8,13,Mariano Navone,Learner Tien,True,False
+2026,20260525,2026-520,103,Roland Garros,R128,Corentin Moutet,34,3,9,Vit Kopriva,66,6,11,Corentin Moutet,Vit Kopriva,False,False
+2026,20260525,2026-520,105,Roland Garros,R128,Marton Fucsovics,65,0,3,Matteo Berrettini,105,1,5,Matteo Berrettini,Matteo Berrettini,False,True
+2026,20260525,2026-520,106,Roland Garros,R128,Ethan Quinn,50,1,6,Francisco Comesana,102,1,5,Francisco Comesana,Francisco Comesana,False,True
+2026,20260525,2026-520,110,Roland Garros,R128,Jaume Munar,41,3,7,Hubert Hurkacz,99,3,6,Hubert Hurkacz,Hubert Hurkacz,False,True
+2026,20260525,2026-520,112,Roland Garros,R128,Tallon Griekspoor,33,1,6,Matteo Arnaldi,104,2,5,Tallon Griekspoor,Matteo Arnaldi,False,False
+2026,20260525,2026-520,116,Roland Garros,R128,Felix Auger Aliassime,6,3,7,Daniel Altmaier,57,6,12,Felix Auger Aliassime,Felix Auger Aliassime,True,True
+2026,20260525,2026-520,124,Roland Garros,R128,Flavio Cobolli,14,9,14,Andrea Pellegrino,124,2,3,Flavio Cobolli,Flavio Cobolli,True,True
+2026,20260525,2026-520,128,Roland Garros,R128,Francisco Cerundolo,26,6,11,Botic Van De Zandschulp,55,6,9,Francisco Cerundolo,Francisco Cerundolo,True,True
+2026,20260525,2026-520,135,Roland Garros,R128,Jakub Mensik,27,3,6,Titouan Droguet,107,2,3,Jakub Mensik,Jakub Mensik,True,True
+2026,20260525,2026-520,137,Roland Garros,R128,Miomir Kecmanovic,48,1,5,Fabian Marozsan,54,5,10,Miomir Kecmanovic,Miomir Kecmanovic,True,True
+2026,20260525,2026-520,141,Roland Garros,R128,Yannick Hanfmann,53,5,9,Hamad Medjedovic,58,6,9,Hamad Medjedovic,Hamad Medjedovic,False,True
+2026,20260525,2026-520,159,Roland Garros,R128,Jesper De Jong,106,0,3,Stan Wawrinka,113,1,4,Jesper De Jong,Jesper De Jong,True,True
+2026,20260525,2026-520,162,Roland Garros,R128,Zizou Bergs,40,3,7,Tomas Machac,43,5,9,Tomas Machac,Tomas Machac,False,True
+2026,20260525,2026-520,172,Roland Garros,R64,Felix Auger Aliassime,6,3,7,Roman Andres Burruchaga,68,4,7,Felix Auger Aliassime,Felix Auger Aliassime,True,True
+2026,20260525,2026-520,173,Roland Garros,R64,Brandon Nakashima,35,3,7,Luca Van Assche,100,2,3,Brandon Nakashima,Brandon Nakashima,True,True
+2026,20260525,2026-520,181,Roland Garros,R64,Jakub Mensik,27,3,6,Mariano Navone,38,12,16,Mariano Navone,Jakub Mensik,True,False
+2026,20260525,2026-520,182,Roland Garros,R64,Miomir Kecmanovic,48,1,5,Nuno Borges,51,3,8,Miomir Kecmanovic,Nuno Borges,False,False
+2026,20260525,2026-520,186,Roland Garros,R64,Joao Fonseca,30,5,9,Dino Prizmic,72,6,9,Joao Fonseca,Joao Fonseca,True,True
+2026,20260525,2026-520,190,Roland Garros,R64,Alejandro Davidovich Fokina,23,3,6,Thiago Agustin Tirante,60,8,12,Alejandro Davidovich Fokina,Thiago Agustin Tirante,False,False
+2026,20260525,2026-520,196,Roland Garros,R32,Juan Manuel Cerundolo,56,1,6,Martin Landaluce,69,3,6,Juan Manuel Cerundolo,Juan Manuel Cerundolo,True,True
+2026,20260525,2026-520,202,Roland Garros,R32,Flavio Cobolli,14,9,14,Learner Tien,18,7,10,Flavio Cobolli,Flavio Cobolli,True,True
+2026,20260525,2026-520,212,Roland Garros,R16,Juan Manuel Cerundolo,56,1,6,Matteo Berrettini,105,1,5,Matteo Berrettini,Matteo Berrettini,False,True
+2026,20260525,2026-520,221,Roland Garros,QF,Felix Auger Aliassime,6,3,7,Flavio Cobolli,14,9,14,Felix Auger Aliassime,Flavio Cobolli,False,False
+2026,20260525,2026-520,222,Roland Garros,QF,Jakub Mensik,27,3,6,Joao Fonseca,30,5,9,Joao Fonseca,Jakub Mensik,True,False
+2026,20260525,2026-520,223,Roland Garros,QF,Alexander Zverev,3,13,17,Rafael Jodar,29,14,17,Alexander Zverev,Alexander Zverev,True,True
+2026,20260713,2026-439,3,Umag,R32,Vit Kopriva,64,4,8,Dino Prizmic,84,6,9,Dino Prizmic,Dino Prizmic,False,True
+2026,20260713,2026-316,11,Bastad,R32,Nuno Borges,52,3,6,Moise Kouame,211,2,3,Nuno Borges,Nuno Borges,True,True
+2026,20260713,2026-316,19,Bastad,R16,Sebastian Baez,56,1,4,Jesper De Jong,73,3,6,Sebastian Baez,Sebastian Baez,True,True
+2026,20260713,2026-314,22,Gstaad,R16,Alexander Bublik,11,3,7,Quentin Halys,90,2,3,Alexander Bublik,Quentin Halys,False,False
+2026,20260713,2026-439,25,Umag,SF,Roman Andres Burruchaga,67,0,3,Daniel Merida Aguilar,82,2,5,Daniel Merida Aguilar,Daniel Merida Aguilar,False,True
+2026,20260720,2026-319,6,Kitzbuhel,R32,Jan Lennard Struff,41,3,7,Alexander Shevchenko,84,4,8,Jan Lennard Struff,Jan Lennard Struff,True,True
+2026,20260720,2026-319,13,Kitzbuhel,R16,Valentin Vacherot,19,2,4,Quentin Halys,83,4,6,Valentin Vacherot,Quentin Halys,False,False
+2026,20260720,2026-7290,13,Estoril,R16,Hugo Gaston,109,1,4,Titouan Droguet,114,2,5,Titouan Droguet,Hugo Gaston,True,False
+2026,20260720,2026-319,17,Kitzbuhel,R16,Jan Lennard Struff,41,3,7,Mariano Navone,47,8,13,Mariano Navone,Mariano Navone,False,True
+2026,20260720,2026-319,20,Kitzbuhel,R16,Daniel Altmaier,61,4,9,Alex Molcan,81,2,3,Alex Molcan,Alex Molcan,False,True
+2026,20260720,2026-319,21,Kitzbuhel,QF,Tomas Martin Etcheverry,31,3,8,Ignacio Buse,35,7,11,Ignacio Buse,Tomas Martin Etcheverry,True,False
+2026,20260720,2026-319,22,Kitzbuhel,QF,Mariano Navone,47,8,13,Quentin Halys,83,4,6,Mariano Navone,Quentin Halys,False,False
+2026,20260720,2026-319,24,Kitzbuhel,QF,Alexander Bublik,11,3,8,Alex Molcan,81,2,3,Alex Molcan,Alexander Bublik,True,False
+2026,20260720,2026-319,26,Kitzbuhel,SF,Yannick Hanfmann,52,4,9,Quentin Halys,83,4,6,Yannick Hanfmann,Quentin Halys,False,False
+2026,20260720,2026-7290,26,Estoril,SF,Luciano Darderi,21,11,16,Alexander Blockx,38,8,11,Luciano Darderi,Alexander Blockx,False,False
+2026,20260720,2026-319,27,Kitzbuhel,F,Alexander Bublik,11,3,8,Quentin Halys,83,4,6,Alexander Bublik,Quentin Halys,False,False
+2026,20260918,2026-M-DC-2026-WG1-R1-PER-PAR-01,3,Davis Cup WG1 R1: PER vs PAR,RR,Ignacio Buse,35,2,4,Adolfo Daniel Vallejo,58,3,5,Ignacio Buse,Adolfo Daniel Vallejo,False,False
+2026,20260919,2026-M-DC-2026-QLS-M-CHI-ESP-01,1,Davis Cup QLS R2: CHI vs ESP,RR,Alejandro Tabilo,28,1,3,Daniel Merida Aguilar,41,5,6,Daniel Merida Aguilar,Daniel Merida Aguilar,False,True
